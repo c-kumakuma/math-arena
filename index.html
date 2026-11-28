@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Math Arena 10x10 — Misi Mythic Perkalian</title>
+  <title>Math Arena RPG — Misi Leveling Perkalian</title>
   <style>
     :root {
       --bg: #fdf6e3;
@@ -28,10 +28,7 @@
       padding: 8px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 440px;
-    }
+    .container { width: 100%; max-width: 440px; }
 
     header {
       background: var(--card);
@@ -46,22 +43,38 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .brand { font-size: 1.1rem; font-weight: 900; display: flex; align-items: center; gap: 6px; }
-    .rank-badge {
+    .brand { font-size: 1.05rem; font-weight: 900; display: flex; align-items: center; gap: 6px; }
+    .level-pill {
       background: var(--purple);
       color: #fff;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 800;
       border: 1.5px solid var(--ink);
     }
 
-    .nav-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-    .nav-btns button { padding: 5px 6px; font-size: 0.72rem; }
+    .xp-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid var(--ink);
+      margin-bottom: 8px;
+    }
+    .xp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      transition: width 0.3s;
+    }
+
+    .nav-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+    .nav-btns button { padding: 5px 4px; font-size: 0.7rem; }
 
     button {
       cursor: pointer;
@@ -86,6 +99,28 @@
       margin-bottom: 10px;
     }
 
+    /* Stage Selector */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .stage-btn {
+      padding: 6px 4px;
+      text-align: center;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      background: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .stage-btn.active { background: #fef08a; box-shadow: 2px 2px 0px var(--ink); }
+    .stage-btn.cleared { background: #d1fae5; }
+    .stage-btn.locked { background: #cbd5e1; color: #64748b; cursor: not-allowed; opacity: 0.75; }
+    .stage-stars { font-size: 0.62rem; display: block; margin-top: 2px; }
+
     /* Arena Battle */
     .arena-top {
       display: flex;
@@ -95,6 +130,7 @@
       font-size: 0.75rem;
       font-weight: 800;
     }
+    .hearts { letter-spacing: 2px; font-size: 0.85rem; }
     .combo-tag {
       background: #fef08a;
       border: 1.5px solid var(--ink);
@@ -102,6 +138,7 @@
       border-radius: 5px;
       font-size: 0.7rem;
     }
+
     .monster-box {
       background: #1e293b;
       color: #f8fafc;
@@ -109,12 +146,27 @@
       border-radius: 8px;
       padding: 10px;
       text-align: center;
-      position: relative;
       margin-bottom: 8px;
     }
-    .monster-emoji { font-size: 2rem; display: block; margin-bottom: 2px; }
-    .monster-name { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; }
+    .boss-hp-wrap {
+      width: 100%;
+      height: 10px;
+      background: #475569;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid #0f172a;
+      margin-bottom: 6px;
+    }
+    .boss-hp-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--red);
+      transition: width 0.2s;
+    }
+    .monster-emoji { font-size: 2rem; display: block; }
+    .monster-name { font-size: 0.7rem; text-transform: uppercase; color: #94a3b8; font-weight: 800; }
     .question-text { font-size: 2rem; font-weight: 900; margin: 2px 0; letter-spacing: 1px; }
+
     .timer-bar-wrap {
       width: 100%;
       height: 6px;
@@ -122,36 +174,38 @@
       border-radius: 999px;
       overflow: hidden;
       margin-top: 4px;
-      border: 1.5px solid #0f172a;
     }
-    .timer-bar {
-      height: 100%;
-      width: 100%;
-      background: var(--teal);
-      transition: width 0.05s linear, background 0.2s;
-    }
+    .timer-bar { height: 100%; width: 100%; background: var(--teal); transition: width 0.05s linear; }
 
     .answer-form { display: flex; gap: 6px; }
     .answer-input {
       flex: 1;
-      font-size: 1.25rem;
       font-weight: 900;
       text-align: center;
-      padding: 6px;
+      padding: 8px;
       border: var(--border);
       border-radius: 6px;
       outline: none;
       width: 100%;
-      /* Mencegah zoom otomatis pada perangkat iOS */
-      font-size: 16px !important; 
+      font-size: 18px !important;
     }
     .answer-input:focus { background: #fef9c3; }
 
+    .auto-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
     .feedback-banner {
       margin-top: 6px;
-      padding: 4px;
+      padding: 5px;
       border-radius: 6px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-align: center;
       min-height: 28px;
@@ -169,23 +223,12 @@
     .trick-title { font-weight: 900; color: #0369a1; margin-bottom: 2px; }
 
     /* Matrix 10x10 */
-    .matrix-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 0.8rem;
-    }
-    .matrix-container {
-      width: 100%;
-      overflow-x: auto;
-    }
     .matrix-grid {
       display: grid;
       grid-template-columns: repeat(11, 1fr);
       gap: 2px;
       user-select: none;
-      min-width: 260px;
+      margin-top: 6px;
     }
     .cell {
       aspect-ratio: 1 / 1;
@@ -203,17 +246,6 @@
     .cell.yellow { background: var(--yellow); color: var(--ink); }
     .cell.red { background: var(--red); color: #fff; }
     .cell.core { outline: 1px solid #1a202c; }
-
-    .legend {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      font-size: 0.6rem;
-      font-weight: 700;
-      margin-top: 6px;
-      justify-content: center;
-    }
-    .dot { width: 6px; height: 6px; display: inline-block; border-radius: 1.5px; border: 1px solid var(--ink); vertical-align: middle; margin-right: 1.5px; }
 
     .stats-row {
       display: grid;
@@ -240,39 +272,51 @@
   </style>
 </head>
 <body>
-  <div class="container" id="gameContainer">
+  <div class="container">
     <header>
       <div class="header-top">
-        <div class="brand">
-          <span>⚔️ MATH ARENA 10×10</span>
-        </div>
-        <span class="rank-badge" id="rankBadge">Rank: Warrior</span>
+        <div class="brand" id="avatarTitle">🗡️ Novice Slayer</div>
+        <span class="level-pill" id="levelPill">Lv. 1 • 0 XP</span>
+      </div>
+      <div class="xp-bar-wrap">
+        <div class="xp-bar-fill" id="xpBarFill"></div>
       </div>
       <div class="nav-btns">
-        <button class="primary" onclick="startSession('adaptive')">▶ Main Misi (10m)</button>
-        <button class="warn" onclick="startSession('boss')">👹 Boss 15 Fakta</button>
+        <button class="primary" onclick="startStage(state.currentStage)">▶ Main Stage</button>
         <button onclick="exportData()">💾 Backup</button>
         <button onclick="resetProgress()">🔄 Reset</button>
       </div>
     </header>
 
-    <!-- ARENA PERTARUNGAN -->
+    <!-- PETA STAGE / LEVELING CAMPAIGN -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem;">
+        <strong>🗺️ Pilih Stage Campaign</strong>
+        <span id="stageTitleLabel" style="font-weight:800; color:#0369a1;">Stage 1: Jurus Kilat</span>
+      </div>
+      <div class="stage-grid" id="stageGrid"></div>
+    </div>
+
+    <!-- ARENA PERTARUNGAN BOSS -->
     <div class="card" id="arenaCard">
       <div class="arena-top">
-        <span id="sessionInfo">Mode: Siap Tempur</span>
-        <span class="combo-tag" id="comboTag">🔥 Combo: 0x</span>
+        <span class="hearts" id="heartsDisplay">❤️❤️❤️</span>
+        <span id="bossHpLabel" style="color:#dc2626;">HP Boss: 300/300</span>
+        <span class="combo-tag" id="comboTag">🔥 0x</span>
       </div>
 
       <div class="monster-box">
+        <div class="boss-hp-wrap">
+          <div class="boss-hp-fill" id="bossHpFill"></div>
+        </div>
         <span class="monster-emoji" id="monsterEmoji">👾</span>
-        <div class="monster-name" id="monsterName">Klik Main Misi atau isi di bawah</div>
-        <div class="question-text" id="questionText">7 × 8 = ?</div>
+        <div class="monster-name" id="monsterName">Stage 1 Boss • Slime Kilat</div>
+        <div class="question-text" id="questionText">2 × 5 = ?</div>
         <div class="timer-bar-wrap">
           <div class="timer-bar" id="timerBar"></div>
         </div>
       </div>
 
-      <!-- Dioptimalkan: Menggunakan inputmode="numeric" & pattern="[0-9]*" untuk numpad HP murni -->
       <form class="answer-form" onsubmit="submitAnswer(event)">
         <input
           type="text"
@@ -280,41 +324,38 @@
           pattern="[0-9]*"
           id="answerInput"
           class="answer-input"
-          placeholder="Jawaban..."
+          placeholder="Ketik angka..."
           autocomplete="off"
           autofocus
         />
-        <button type="submit" class="secondary" style="font-size: 0.85rem; padding: 0 10px;">SERANG!</button>
+        <button type="submit" class="secondary" style="font-size: 0.85rem; padding: 0 12px;">SERANG!</button>
       </form>
 
+      <div class="auto-toggle">
+        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="autoSubmitChk" checked />
+          <span>⚡ Auto-Serang tanpa Enter</span>
+        </label>
+        <span>Crit ≤ 3.0s = 100 DMG</span>
+      </div>
+
       <div class="feedback-banner" id="feedbackBanner">
-        💡 Jawab benar dalam ≤ 3 detik untuk CRITICAL (Hijau)!
+        ⚔️ Kalahkan Boss Stage untuk membuka Stage berikutnya!
       </div>
 
       <div class="trick-box">
         <div class="trick-title">⚡ Jurus Cepat:</div>
-        <div id="trickText">7 × 8 = 56. Ingat urutan angka: 5-6-7-8 (56 = 7 × 8)!</div>
+        <div id="trickText">Jurus ×5: Ambil setengah dari 2 × 10 = 10.</div>
       </div>
     </div>
 
-    <!-- PETA HEATMAP 10x10 -->
-    <div class="card" id="mapCard">
-      <div class="matrix-header">
-        <strong>🗺️ Peta Penguasaan 10×10</strong>
-        <span style="font-size: 0.7rem; font-weight: 700;" id="sessionClock">Waktu: 10:00</span>
+    <!-- HEATMAP 10x10 -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
+        <strong>📊 Peta Penguasaan 10×10</strong>
+        <span id="rankLabel" style="font-weight:800; color:#7c3aed;">Rank: Warrior</span>
       </div>
-
-      <div class="matrix-container">
-        <div class="matrix-grid" id="matrixGrid"></div>
-      </div>
-
-      <div class="legend">
-        <span><i class="dot" style="background: var(--teal);"></i>Lancar (≤3s)</span>
-        <span><i class="dot" style="background: var(--yellow);"></i>Lambat (&gt;3s)</span>
-        <span><i class="dot" style="background: var(--red);"></i>Salah</span>
-        <span><i class="dot" style="background: #e2e8f0;"></i>Belum</span>
-      </div>
-
+      <div class="matrix-grid" id="matrixGrid"></div>
       <div class="stats-row">
         <div class="stat-pill">
           <div class="stat-num" id="greenCount">0/100</div>
@@ -325,15 +366,26 @@
           <div class="stat-lbl">15 Fakta Inti</div>
         </div>
         <div class="stat-pill">
-          <div class="stat-num" id="xpCount">0 XP</div>
-          <div class="stat-lbl">Total Skor</div>
+          <div class="stat-num" id="stageClearedCount">0/8</div>
+          <div class="stat-lbl">Stage Tamat</div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'math_arena_v1';
+    const STORAGE_KEY = 'math_arena_rpg_v1';
+
+    const STAGES = [
+      { id: 1, name: 'Jurus ×1, ×10, ×2', boss: 'Slime Kembar', emoji: '👾', hp: 300, filter: (a, b) => [1, 2, 10].includes(a) || [1, 2, 10].includes(b) },
+      { id: 2, name: 'Jurus ×5 & ×9', boss: 'Goblin Jari', emoji: '👺', hp: 350, filter: (a, b) => [5, 9].includes(a) || [5, 9].includes(b) },
+      { id: 3, name: 'Pulau ×3', boss: 'Serigala Tiga', emoji: '🐺', hp: 400, filter: (a, b) => a === 3 || b === 3 },
+      { id: 4, name: 'Pulau ×4', boss: 'Golem Dobel', emoji: '🗿', hp: 450, filter: (a, b) => a === 4 || b === 4 },
+      { id: 5, name: 'Pulau ×6', boss: 'Ksatria Enam', emoji: '🛡️', hp: 500, filter: (a, b) => a === 6 || b === 6 },
+      { id: 6, name: 'Pulau ×7', boss: 'Naga Tujuh', emoji: '🐉', hp: 550, filter: (a, b) => a === 7 || b === 7 },
+      { id: 7, name: 'Pulau ×8', boss: 'Mecha Delapan', emoji: '🤖', hp: 600, filter: (a, b) => a === 8 || b === 8 },
+      { id: 8, name: 'Raja 15 Fakta Inti', boss: 'Demon Lord 7×8', emoji: '👹', hp: 800, filter: (a, b) => isCore(a, b) }
+    ];
 
     const CORE_PAIRS = new Set([
       '3x3','3x4','3x6','3x7','3x8',
@@ -343,31 +395,35 @@
       '8x8'
     ]);
 
-    const MONSTERS = [
-      { emoji: '👾', name: 'Slime Angka' },
-      { emoji: '👹', name: 'Oni Perkalian' },
-      { emoji: '🐉', name: 'Naga Aritmatika' },
-      { emoji: '🤖', name: 'Mecha Kalkulus' },
-      { emoji: '👻', name: 'Phantom Pecahan' }
-    ];
-
     let state = loadState();
-    let currentQ = { a: 7, b: 8 };
+    let currentQ = { a: 2, b: 5 };
     let qStartTime = performance.now();
     let timerInterval = null;
-    let sessionSeconds = 600;
-    let sessionInterval = null;
-    let currentMode = 'adaptive';
     let combo = 0;
+    let isSubmitting = false;
+
+    // Battle state per stage
+    let battle = {
+      stageId: state.currentStage,
+      maxHp: 300,
+      hp: 300,
+      hearts: 3
+    };
 
     function defaultState() {
       const facts = {};
       for (let a = 1; a <= 10; a++) {
         for (let b = 1; b <= 10; b++) {
-          facts[`${a}x${b}`] = { a, b, status: 'untested', bestTime: null, attempts: 0 };
+          facts[`${a}x${b}`] = { a, b, status: 'untested' };
         }
       }
-      return { facts, xp: 0 };
+      return {
+        facts,
+        xp: 0,
+        unlockedStage: 1,
+        currentStage: 1,
+        stars: {} // { 1: 3, 2: 2 }
+      };
     }
 
     function loadState() {
@@ -390,13 +446,19 @@
         const gain = ctx.createGain();
         osc.connect(gain);
         gain.connect(ctx.destination);
-
         if (type === 'crit') {
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(523.25, ctx.currentTime);
           osc.frequency.exponentialRampToValueAtTime(1046.5, ctx.currentTime + 0.15);
           gain.gain.setValueAtTime(0.2, ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2);
+        } else if (type === 'win') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(440, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.2);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
         } else if (type === 'slow') {
           osc.type = 'sine';
           osc.frequency.setValueAtTime(440, ctx.currentTime);
@@ -404,14 +466,20 @@
           gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
         } else {
           osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(160, ctx.currentTime);
-          osc.frequency.linearRampToValueAtTime(110, ctx.currentTime + 0.25);
+          osc.frequency.setValueAtTime(150, ctx.currentTime);
+          osc.frequency.linearRampToValueAtTime(100, ctx.currentTime + 0.25);
           gain.gain.setValueAtTime(0.2, ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
         }
         osc.start();
-        osc.stop(ctx.currentTime + 0.25);
+        osc.stop(ctx.currentTime + 0.35);
       } catch {}
+    }
+
+    function isCore(a, b) {
+      const min = Math.min(a, b);
+      const max = Math.max(a, b);
+      return CORE_PAIRS.has(`${min}x${max}`);
     }
 
     function getTrick(a, b) {
@@ -423,7 +491,7 @@
       }
       if (a === 5 || b === 5) {
         const other = a === 5 ? b : a;
-        return `Jurus ×5: Ambil setengah dari ${other} × 10 (setengah dari ${other * 10}).`;
+        return `Jurus ×5: Ambil setengah dari ${other} × 10 (${other * 10} ÷ 2 = ${other * 5}).`;
       }
       if (a === 9 || b === 9) {
         const other = a === 9 ? b : a;
@@ -432,12 +500,9 @@
       if ((a === 7 && b === 8) || (a === 8 && b === 7)) {
         return 'Jurus 5-6-7-8: 56 = 7 × 8. Hafalkan urutan angkanya!';
       }
-      if (a === b) {
-        return `Jurus Kuadrat Kembar (${a} × ${b}): Angka spesial diagonal peta!`;
-      }
       if (a === 4 || b === 4) {
         const other = a === 4 ? b : a;
-        return `Jurus ×4: Dobel dua kali! ${other} × 2 = ${other * 2}, lalu didobel lagi = ${other * 4}.`;
+        return `Jurus ×4: Dobel dua kali (${other} → ${other * 2} → ${other * 4}).`;
       }
       if (a === 8 || b === 8) {
         const other = a === 8 ? b : a;
@@ -445,34 +510,49 @@
       }
       if (a === 6 || b === 6) {
         const other = a === 6 ? b : a;
-        return `Jurus ×6: Hitung (${other} × 5 = ${other*5}) lalu ditambah ${other} lagi!`;
+        return `Jurus ×6: Hitung (${other} × 5 = ${other*5}) lalu ditambah ${other}!`;
       }
-      return `Sifat Bolak-Balik: ${a} × ${b} hasilnya sama persis dengan ${b} × ${a}.`;
+      return `Sifat Bolak-Balik: ${a} × ${b} sama dengan ${b} × ${a}.`;
     }
 
-    function isCore(a, b) {
-      const min = Math.min(a, b);
-      const max = Math.max(a, b);
-      return CORE_PAIRS.has(`${min}x${max}`);
+    function startStage(stageId) {
+      if (stageId > state.unlockedStage) return;
+      state.currentStage = stageId;
+      saveState();
+
+      const st = STAGES.find(s => s.id === stageId);
+      battle = {
+        stageId: st.id,
+        maxHp: st.hp,
+        hp: st.hp,
+        hearts: 3
+      };
+      combo = 0;
+      document.getElementById('stageTitleLabel').textContent = `Stage ${st.id}: ${st.name}`;
+      document.getElementById('monsterEmoji').textContent = st.emoji;
+      document.getElementById('monsterName').textContent = `Stage ${st.id} Boss • ${st.boss}`;
+      updateBattleUI();
+      renderStages();
+      pickNextQuestion();
+    }
+
+    function updateBattleUI() {
+      document.getElementById('heartsDisplay').textContent = '❤️'.repeat(battle.hearts) + '🖤'.repeat(3 - battle.hearts);
+      document.getElementById('bossHpLabel').textContent = `HP Boss: ${Math.max(0, battle.hp)}/${battle.maxHp}`;
+      const pct = Math.max(0, (battle.hp / battle.maxHp) * 100);
+      document.getElementById('bossHpFill').style.width = `${pct}%`;
+      document.getElementById('comboTag').textContent = `🔥 ${combo}x`;
     }
 
     function pickNextQuestion() {
-      const all = Object.values(state.facts);
+      const st = STAGES.find(s => s.id === battle.stageId);
+      const candidates = Object.values(state.facts).filter(f => st.filter(f.a, f.b));
+
       let pool = [];
-
-      if (currentMode === 'boss') {
-        pool = all.filter(f => isCore(f.a, f.b));
-      } else {
-        all.forEach(f => {
-          let weight = 1;
-          if (f.status === 'red') weight = 5;
-          else if (f.status === 'yellow') weight = 3;
-          else if (f.status === 'untested') weight = 2;
-          if (isCore(f.a, f.b) && f.status !== 'green') weight += 2;
-
-          for (let i = 0; i < weight; i++) pool.push(f);
-        });
-      }
+      candidates.forEach(f => {
+        let w = f.status === 'red' ? 5 : f.status === 'yellow' ? 3 : f.status === 'untested' ? 2 : 1;
+        for (let i = 0; i < w; i++) pool.push(f);
+      });
 
       let next = pool[Math.floor(Math.random() * pool.length)];
       if (next.a === currentQ.a && next.b === currentQ.b && pool.length > 1) {
@@ -480,11 +560,6 @@
       }
 
       currentQ = { a: next.a, b: next.b };
-      const m = MONSTERS[Math.floor(Math.random() * MONSTERS.length)];
-      document.getElementById('monsterEmoji').textContent = m.emoji;
-      document.getElementById('monsterName').textContent = isCore(currentQ.a, currentQ.b)
-        ? `🔥 BOSS FAKTA INTI: ${m.name}`
-        : m.name;
       document.getElementById('questionText').textContent = `${currentQ.a} × ${currentQ.b} = ?`;
       document.getElementById('trickText').textContent = getTrick(currentQ.a, currentQ.b);
 
@@ -492,6 +567,7 @@
       startQuestionTimer();
       const input = document.getElementById('answerInput');
       input.value = '';
+      isSubmitting = false;
       input.focus();
     }
 
@@ -506,18 +582,13 @@
       }, 50);
     }
 
-    function submitAnswer(e) {
-      e.preventDefault();
-      const input = document.getElementById('answerInput');
-      const val = parseInt(input.value, 10);
-      if (isNaN(val)) return;
+    function evaluateAnswer(val) {
+      if (isNaN(val) || isSubmitting) return;
+      isSubmitting = true;
 
       const elapsed = (performance.now() - qStartTime) / 1000;
       const correct = currentQ.a * currentQ.b;
-      const key = `${currentQ.a}x${currentQ.b}`;
-      const record = state.facts[key];
-      record.attempts += 1;
-
+      const record = state.facts[`${currentQ.a}x${currentQ.b}`];
       const banner = document.getElementById('feedbackBanner');
       const arena = document.getElementById('arenaCard');
 
@@ -525,47 +596,145 @@
         if (elapsed <= 3.0) {
           record.status = 'green';
           combo += 1;
-          const bonus = 10 + combo * 2;
-          state.xp += bonus;
+          const dmg = 100 + combo * 10;
+          battle.hp -= dmg;
+          state.xp += 15 + combo * 2;
           playTone('crit');
           banner.style.background = '#d1fae5';
           banner.style.borderColor = 'var(--teal)';
-          banner.textContent = `⚡ CRITICAL! ${currentQ.a}×${currentQ.b}=${correct} dlm ${elapsed.toFixed(1)}s (+${bonus} XP)`;
+          banner.textContent = `⚡ CRITICAL! -${dmg} HP Boss (${elapsed.toFixed(1)}s)`;
         } else {
           if (record.status !== 'green') record.status = 'yellow';
           combo = 0;
-          state.xp += 5;
+          battle.hp -= 45;
+          state.xp += 8;
           playTone('slow');
           banner.style.background = '#fef3c7';
           banner.style.borderColor = 'var(--yellow)';
-          banner.textContent = `🟡 BENAR TAPI LAMBAT (${elapsed.toFixed(1)}s). Target ≤ 3.0s!`;
-        }
-        if (!record.bestTime || elapsed < record.bestTime) {
-          record.bestTime = Number(elapsed.toFixed(2));
+          banner.textContent = `🟡 HIT! -45 HP Boss (${elapsed.toFixed(1)}s). ≤ 3s untuk Critical!`;
         }
       } else {
         record.status = 'red';
         combo = 0;
+        battle.hearts -= 1;
         playTone('miss');
         arena.classList.remove('shake');
         void arena.offsetWidth;
         arena.classList.add('shake');
         banner.style.background = '#fee2e2';
         banner.style.borderColor = 'var(--red)';
-        banner.textContent = `💥 MELESET! ${currentQ.a} × ${currentQ.b} = ${correct} (bukan ${val}).`;
+        banner.textContent = `💥 KENA SERANG! ${currentQ.a} × ${currentQ.b} = ${correct} (bukan ${val})`;
       }
 
-      document.getElementById('comboTag').textContent = getComboLabel(combo);
+      updateBattleUI();
       saveState();
       renderMatrix();
+      renderProfile();
+
+      // Cek kondisi menang / kalah stage
+      if (battle.hp <= 0) {
+        playTone('win');
+        const earnedStars = battle.hearts; // 1..3 bintang sesuai sisa nyawa
+        const prevStars = state.stars[battle.stageId] || 0;
+        state.stars[battle.stageId] = Math.max(prevStars, earnedStars);
+        state.xp += 50 * earnedStars;
+
+        if (battle.stageId === state.unlockedStage && state.unlockedStage < STAGES.length) {
+          state.unlockedStage += 1;
+        }
+        saveState();
+        renderStages();
+        renderProfile();
+
+        banner.style.background = '#fef08a';
+        banner.textContent = `🏆 STAGE ${battle.stageId} CLEARED! Raih ${'⭐'.repeat(earnedStars)} (+${50 * earnedStars} Bonus XP)`;
+
+        setTimeout(() => {
+          if (battle.stageId < STAGES.length) {
+            startStage(battle.stageId + 1);
+          } else {
+            alert('👑 SELAMAT! Semua 8 Stage Campaign berhasil ditaklukkan!');
+            startStage(8);
+          }
+        }, 1200);
+        return;
+      }
+
+      if (battle.hearts <= 0) {
+        banner.style.background = '#fee2e2';
+        banner.textContent = `💀 Nyawa habis! Ulangi Stage ${battle.stageId} untuk mengalahkan Boss.`;
+        setTimeout(() => startStage(battle.stageId), 1200);
+        return;
+      }
+
       pickNextQuestion();
     }
 
-    function getComboLabel(c) {
-      if (c >= 10) return `🔥 SAVAGE! ${c}x`;
-      if (c >= 7) return `🔥 MANIAC! ${c}x`;
-      if (c >= 5) return `🔥 UNSTOPPABLE! ${c}x`;
-      return `🔥 Combo: ${c}x`;
+    function submitAnswer(e) {
+      e.preventDefault();
+      evaluateAnswer(parseInt(document.getElementById('answerInput').value, 10));
+    }
+
+    const inputField = document.getElementById('answerInput');
+    inputField.addEventListener('input', () => {
+      inputField.value = inputField.value.replace(/[^0-9]/g, '');
+      if (!document.getElementById('autoSubmitChk').checked) return;
+      const raw = inputField.value;
+      if (!raw) return;
+      const correctStr = String(currentQ.a * currentQ.b);
+      if (raw.length >= correctStr.length) {
+        setTimeout(() => evaluateAnswer(parseInt(inputField.value, 10)), 120);
+      }
+    });
+
+    inputField.addEventListener('focus', () => {
+      setTimeout(() => {
+        document.getElementById('arenaCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 250);
+    });
+
+    function renderProfile() {
+      // Setiap 200 XP naik 1 level
+      const level = Math.floor(state.xp / 200) + 1;
+      const xpInLevel = state.xp % 200;
+      document.getElementById('levelPill').textContent = `Lv. ${level} • ${state.xp} XP`;
+      document.getElementById('xpBarFill').style.width = `${(xpInLevel / 200) * 100}%`;
+
+      let title = '🗡️ Novice Slayer';
+      if (level >= 20) title = '👑 Mythic Dragon Lord';
+      else if (level >= 15) title = '🐉 Grand Cyber Knight';
+      else if (level >= 10) title = '⚔️ Blade Master';
+      else if (level >= 5) title = '🛡️ Arena Vanguard';
+      document.getElementById('avatarTitle').textContent = title;
+    }
+
+    function renderStages() {
+      const grid = document.getElementById('stageGrid');
+      grid.innerHTML = '';
+      let clearedCount = 0;
+
+      STAGES.forEach(st => {
+        const unlocked = st.id <= state.unlockedStage;
+        const stars = state.stars[st.id] || 0;
+        if (stars > 0) clearedCount++;
+
+        const div = document.createElement('div');
+        div.className = 'stage-btn';
+        if (!unlocked) div.classList.add('locked');
+        else if (st.id === battle.stageId) div.classList.add('active');
+        else if (stars > 0) div.classList.add('cleared');
+
+        div.innerHTML = unlocked
+          ? `Stage ${st.id}<span class="stage-stars">${stars > 0 ? '⭐'.repeat(stars) : '☆☆☆'}</span>`
+          : `🔒 ${st.id}<span class="stage-stars">Terkunci</span>`;
+
+        if (unlocked) {
+          div.onclick = () => startStage(st.id);
+        }
+        grid.appendChild(div);
+      });
+
+      document.getElementById('stageClearedCount').textContent = `${clearedCount}/${STAGES.length}`;
     }
 
     function renderMatrix() {
@@ -588,23 +757,17 @@
           }
           const cls = [f.status];
           if (isCore(a, b)) cls.push('core');
-          const cell = makeCell(a * b, cls.join(' '));
-          cell.onclick = () => {
-            currentQ = { a, b };
-            document.getElementById('questionText').textContent = `${a} × ${b} = ?`;
-            document.getElementById('trickText').textContent = getTrick(a, b);
-            qStartTime = performance.now();
-            startQuestionTimer();
-            document.getElementById('answerInput').focus();
-          };
-          grid.appendChild(cell);
+          grid.appendChild(makeCell(a * b, cls.join(' ')));
         }
       }
 
       document.getElementById('greenCount').textContent = `${green}/100`;
       document.getElementById('coreCount').textContent = `${coreGreen}/15`;
-      document.getElementById('xpCount').textContent = `${state.xp} XP`;
-      document.getElementById('rankBadge').textContent = `Rank: ${getRank(green)}`;
+      document.getElementById('rankLabel').textContent =
+        green === 100 ? 'Rank: Mythical Glory 👑' :
+        green >= 75 ? 'Rank: Mythic 🐉' :
+        green >= 50 ? 'Rank: Epic ⚔️' :
+        green >= 25 ? 'Rank: Master 🎯' : 'Rank: Warrior 🗡️';
     }
 
     function makeCell(text, className) {
@@ -614,62 +777,28 @@
       return div;
     }
 
-    function getRank(green) {
-      if (green === 100) return 'Mythic Glory 👑';
-      if (green >= 85) return 'Mythic 🐉';
-      if (green >= 70) return 'Legend 🦁';
-      if (green >= 55) return 'Epic ⚔️';
-      if (green >= 40) return 'Grandmaster 🛡️';
-      if (green >= 20) return 'Master 🎯';
-      return 'Warrior 🗡️';
-    }
-
-    function startSession(mode) {
-      currentMode = mode;
-      sessionSeconds = 600;
-      document.getElementById('sessionInfo').textContent =
-        mode === 'boss' ? 'Boss 15 Fakta' : 'Misi Adaptif (10m)';
-      clearInterval(sessionInterval);
-      sessionInterval = setInterval(() => {
-        sessionSeconds--;
-        const m = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
-        const s = String(sessionSeconds % 60).padStart(2, '0');
-        document.getElementById('sessionClock').textContent = `Waktu: ${m}:${s}`;
-        if (sessionSeconds <= 0) {
-          clearInterval(sessionInterval);
-          alert('⏰ Selesai! Cek peningkatan kotak hijau Anda.');
-        }
-      }, 1000);
-      pickNextQuestion();
-    }
-
     function exportData() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `progres-perkalian-${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `math-arena-rpg-${new Date().toISOString().slice(0,10)}.json`;
       a.click();
     }
 
     function resetProgress() {
-      if (confirm('Yakin reset seluruh peta kembali ke awal?')) {
+      if (confirm('Yakin reset seluruh level, stage, dan peta kembali ke awal?')) {
         state = defaultState();
         saveState();
+        renderProfile();
         renderMatrix();
+        startStage(1);
       }
     }
 
-    // Auto-scroll ke area input ketika di-focus (mencegah terpotong keyboard di HP)
-    const inputField = document.getElementById('answerInput');
-    inputField.addEventListener('focus', () => {
-      setTimeout(() => {
-        document.getElementById('arenaCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 250);
-    });
-
+    renderProfile();
     renderMatrix();
-    startQuestionTimer();
+    startStage(state.currentStage || 1);
   </script>
 </body>
 </html>
