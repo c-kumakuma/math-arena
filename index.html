@@ -1,42 +1,94 @@
+Untuk membedakan identitas visualnya sepenuhnya dari Pulau Angka (yang menggunakan gaya cream/retro neubrutalism), tampilan Math Arena RPG v2 kita ubah ke tema Cyber Arcade / Esports Arena (gaya modern Roblox & Mobile Legends) lengkap dengan Toggle Dark Mode & Light Mode di header atas yang tersimpan otomatis di localStorage.
+Perubahan Visual & Tema Baru
+ * Mode Gelap (Cyber Dark Arena — Default): Latar belakang deep slate (#0b1120), kartu dark glass/card (#151f32), garis tepi bersih (clean modern border) dengan efek pendaran neon (indigo/cyan/emerald), serta kotak soal bergaya layar esports HUD.
+ * Mode Terang (Crisp Frost Light): Latar belakang abu-abu sejuk (#f1f5f9), kartu putih bersih (#ffffff), aksen biru elektrik (#2563eb) dan ungu (indigo #6366f1) — kontras tinggi dan nyaman di bawah cahaya matahari.
+ * Tombol Switch Tema (🌙 / ☀️): Ditempatkan langsung di pojok kanan atas header agar anak Anda bisa mengganti tema kapan saja dalam sekali ketuk.
+Kode Lengkap index.html (Tema Baru Cyber Arena + Dark/Light Mode)
+Salin seluruh kode di bawah ini dan timpa file index.html di repository GitHub c-kumakuma/math-arena Anda:
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Math Arena RPG v2 — Kelas 5 SD Edition</title>
+  <title>Math Arena RPG — Cyber Esports Edition</title>
   <style>
-    :root {
-      --bg: #fdf6e3;
-      --card: #ffffff;
-      --ink: #1a202c;
-      --accent: #ff6b4a;
+    /* TEMA DEFAULT: CYBER DARK ARENA (Ala Mobile Legends / Roblox Obby) */
+    :root, [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #151f32;
+      --card-sub: #1e293b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --border-col: #2d3b55;
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.25);
+      --accent: #ec4899;
       --teal: #10b981;
       --yellow: #f59e0b;
       --red: #ef4444;
       --purple: #8b5cf6;
-      --blue: #0ea5e9;
-      --border: 2px solid #1a202c;
-      --shadow: 3px 3px 0px #1a202c;
+      --arena-bg: linear-gradient(145deg, #0f172a, #1e1b4b);
+      --arena-border: #4f46e5;
+      --input-bg: #0f172a;
+      --input-focus: #1e293b;
+      --trick-bg: rgba(14, 165, 233, 0.12);
+      --trick-border: rgba(56, 189, 248, 0.35);
+      --trick-title: #38bdf8;
+      --cell-empty: #1e293b;
+      --cell-head: #0f172a;
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    /* TEMA TERANG: CRISP FROST LIGHT */
+    [data-theme="light"] {
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --card-sub: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border-col: #cbd5e1;
+      --primary: #2563eb;
+      --primary-glow: rgba(37, 99, 235, 0.15);
+      --accent: #db2777;
+      --teal: #059669;
+      --yellow: #d97706;
+      --red: #dc2626;
+      --purple: #7c3aed;
+      --arena-bg: linear-gradient(145deg, #1e293b, #312e81);
+      --arena-border: #6366f1;
+      --input-bg: #f8fafc;
+      --input-focus: #eff6ff;
+      --trick-bg: #eff6ff;
+      --trick-border: #bfdbfe;
+      --trick-title: #1d4ed8;
+      --cell-empty: #e2e8f0;
+      --cell-head: #1e293b;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
     body {
       margin: 0;
       background-color: var(--bg);
       color: var(--ink);
       display: flex;
       justify-content: center;
-      padding: 8px;
+      padding: 10px;
+      transition: background-color 0.25s, color 0.25s;
     }
 
     .container { width: 100%; max-width: 440px; }
 
     header {
       background: var(--card);
-      border: var(--border);
+      border: 1.5px solid var(--border-col);
       box-shadow: var(--shadow);
-      border-radius: 12px;
-      padding: 10px;
+      border-radius: 16px;
+      padding: 12px;
       margin-bottom: 10px;
     }
 
@@ -44,103 +96,142 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      gap: 6px;
     }
 
-    .brand { font-size: 1rem; font-weight: 900; display: flex; align-items: center; gap: 6px; }
-    .badges-right { display: flex; gap: 4px; align-items: center; }
-    .gold-pill {
-      background: #fef08a;
-      color: var(--ink);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 900;
-      border: 1.5px solid var(--ink);
+    .brand {
+      font-size: 0.98rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: -0.2px;
     }
-    .level-pill {
-      background: var(--purple);
-      color: #fff;
-      padding: 3px 8px;
+
+    .badges-right { display: flex; gap: 5px; align-items: center; }
+
+    .gold-pill {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 800;
-      border: 1.5px solid var(--ink);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    [data-theme="light"] .gold-pill { color: #b45309; background: #fef3c7; border-color: #f59e0b; }
+
+    .level-pill {
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .theme-btn {
+      background: var(--card-sub);
+      color: var(--ink);
+      border: 1px solid var(--border-col);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      box-shadow: none;
     }
 
     .xp-bar-wrap {
       width: 100%;
-      height: 7px;
-      background: #e2e8f0;
+      height: 6px;
+      background: var(--card-sub);
       border-radius: 999px;
       overflow: hidden;
-      border: 1.5px solid var(--ink);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .xp-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #e879f9);
       transition: width 0.3s;
     }
 
-    .nav-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
-    .nav-tabs button { padding: 6px 4px; font-size: 0.74rem; }
+    .nav-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .nav-tabs button { padding: 7px 4px; font-size: 0.74rem; }
 
     button {
       cursor: pointer;
-      font-weight: 800;
-      border: var(--border);
-      border-radius: 7px;
-      background: var(--card);
-      box-shadow: 2px 2px 0px var(--ink);
-      transition: transform 0.08s, opacity 0.2s;
+      font-weight: 700;
+      border: 1.5px solid var(--border-col);
+      border-radius: 10px;
+      background: var(--card-sub);
+      color: var(--ink);
+      transition: transform 0.08s, background 0.2s, border-color 0.2s;
     }
-    button:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 1px 1px 0px var(--ink); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
-    button.primary { background: var(--accent); color: #fff; }
-    button.secondary { background: var(--teal); color: #fff; }
-    button.warn { background: var(--yellow); color: var(--ink); }
-    button.tab-active { background: #1e293b; color: #fff; }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.secondary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #10b981;
+      color: #fff;
+    }
+    button.tab-active {
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 3px 10px var(--primary-glow);
+    }
 
     .card {
       background: var(--card);
-      border: var(--border);
+      border: 1.5px solid var(--border-col);
       box-shadow: var(--shadow);
-      border-radius: 12px;
-      padding: 10px;
+      border-radius: 16px;
+      padding: 12px;
       margin-bottom: 10px;
     }
 
     /* World & Stage Grid */
     .world-label {
-      font-size: 0.72rem;
-      font-weight: 900;
+      font-size: 0.7rem;
+      font-weight: 800;
       text-transform: uppercase;
-      color: #475569;
-      margin: 6px 0 4px;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      margin: 4px 0 6px;
       display: flex;
       justify-content: space-between;
     }
     .stage-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      gap: 6px;
     }
     .stage-grid.w2 { grid-template-columns: repeat(3, 1fr); }
     .stage-btn {
-      padding: 6px 3px;
+      padding: 7px 3px;
       text-align: center;
-      border-radius: 8px;
-      border: 2px solid var(--ink);
-      background: #f8fafc;
-      font-size: 0.68rem;
-      font-weight: 800;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-col);
+      background: var(--card-sub);
+      color: var(--ink);
+      font-size: 0.67rem;
+      font-weight: 700;
       cursor: pointer;
     }
-    .stage-btn.active { background: #fef08a; box-shadow: 2px 2px 0px var(--ink); }
-    .stage-btn.cleared { background: #d1fae5; }
-    .stage-btn.locked { background: #cbd5e1; color: #64748b; cursor: not-allowed; opacity: 0.75; }
+    .stage-btn.active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 0 1px #38bdf8;
+    }
+    .stage-btn.cleared {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .stage-btn.locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
     .stage-stars { font-size: 0.6rem; display: block; margin-top: 2px; }
 
     /* Arena Battle */
@@ -148,58 +239,64 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       font-size: 0.75rem;
-      font-weight: 800;
+      font-weight: 700;
     }
     .hearts { letter-spacing: 1px; font-size: 0.85rem; }
     .combo-tag {
-      background: #fef08a;
-      border: 1.5px solid var(--ink);
-      padding: 2px 6px;
-      border-radius: 5px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
       font-size: 0.7rem;
+      font-weight: 800;
     }
+    [data-theme="light"] .combo-tag { color: #b45309; background: #fef3c7; }
 
     .monster-box {
-      background: #1e293b;
+      background: var(--arena-bg);
       color: #f8fafc;
-      border: var(--border);
-      border-radius: 8px;
-      padding: 10px;
+      border: 1.5px solid var(--arena-border);
+      border-radius: 14px;
+      padding: 12px;
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       position: relative;
+      box-shadow: inset 0 0 24px rgba(79, 70, 229, 0.25);
     }
-    .monster-box.frozen { background: #0c4a6e; border-color: #38bdf8; }
+    .monster-box.frozen {
+      background: linear-gradient(145deg, #082f49, #0369a1);
+      border-color: #38bdf8;
+    }
     .boss-hp-wrap {
       width: 100%;
-      height: 10px;
-      background: #475569;
+      height: 8px;
+      background: rgba(15, 23, 42, 0.75);
       border-radius: 999px;
       overflow: hidden;
-      border: 1.5px solid #0f172a;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .boss-hp-fill {
       height: 100%;
       width: 100%;
-      background: var(--red);
+      background: linear-gradient(90deg, #f43f5e, #fb7185);
       transition: width 0.2s;
     }
-    .monster-emoji { font-size: 2rem; display: block; }
-    .monster-name { font-size: 0.68rem; text-transform: uppercase; color: #94a3b8; font-weight: 800; }
-    .question-text { font-size: 1.85rem; font-weight: 900; margin: 2px 0; letter-spacing: 0.5px; }
+    .monster-emoji { font-size: 2.1rem; display: block; }
+    .monster-name { font-size: 0.68rem; text-transform: uppercase; color: #a5b4fc; font-weight: 800; letter-spacing: 0.6px; }
+    .question-text { font-size: 2rem; font-weight: 900; margin: 4px 0; letter-spacing: 0.5px; color: #ffffff; }
 
     .timer-bar-wrap {
       width: 100%;
       height: 6px;
-      background: #334155;
+      background: rgba(15, 23, 42, 0.75);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 4px;
+      margin-top: 6px;
     }
-    .timer-bar { height: 100%; width: 100%; background: var(--teal); transition: width 0.05s linear; }
+    .timer-bar { height: 100%; width: 100%; background: #34d399; transition: width 0.05s linear; }
 
     /* Active Skills Bar */
     .skills-row {
@@ -209,84 +306,109 @@
       margin-bottom: 8px;
     }
     .skill-btn {
-      padding: 6px;
-      font-size: 0.72rem;
+      padding: 7px 8px;
+      font-size: 0.71rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #f1f5f9;
     }
-    .skill-btn.ready-ult { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
-    .skill-btn.ready-ice { background: #e0f2fe; border-color: #0284c7; color: #075985; }
+    .skill-btn.ready-ult {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: #f43f5e;
+      color: #fb7185;
+    }
+    [data-theme="light"] .skill-btn.ready-ult { color: #be123c; background: #ffe4e6; }
+
+    .skill-btn.ready-ice {
+      background: rgba(14, 165, 233, 0.18);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+    [data-theme="light"] .skill-btn.ready-ice { color: #0369a1; background: #e0f2fe; }
 
     .answer-form { display: flex; gap: 6px; }
     .answer-input {
       flex: 1;
-      font-weight: 900;
+      font-weight: 800;
       text-align: center;
-      padding: 8px;
-      border: var(--border);
-      border-radius: 6px;
+      padding: 9px;
+      background: var(--input-bg);
+      color: var(--ink);
+      border: 1.5px solid var(--border-col);
+      border-radius: 10px;
       outline: none;
       width: 100%;
       font-size: 18px !important;
+      transition: border-color 0.2s, background 0.2s;
     }
-    .answer-input:focus { background: #fef9c3; }
+    .answer-input:focus {
+      background: var(--input-focus);
+      border-color: var(--primary);
+    }
 
     .auto-toggle {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 6px;
+      margin-top: 7px;
       font-size: 0.7rem;
-      font-weight: 700;
-      color: #475569;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     .feedback-banner {
-      margin-top: 6px;
-      padding: 5px;
-      border-radius: 6px;
+      margin-top: 8px;
+      padding: 6px 8px;
+      border-radius: 10px;
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight: 700;
       text-align: center;
-      min-height: 28px;
-      border: 1.5px dashed #cbd5e1;
+      min-height: 30px;
+      background: var(--card-sub);
+      border: 1px solid var(--border-col);
     }
 
     .trick-box {
-      margin-top: 6px;
-      background: #e0f2fe;
-      border: 1.5px solid var(--ink);
-      border-radius: 6px;
-      padding: 6px;
+      margin-top: 8px;
+      background: var(--trick-bg);
+      border: 1px solid var(--trick-border);
+      border-radius: 10px;
+      padding: 8px;
       font-size: 0.74rem;
+      line-height: 1.35;
     }
-    .trick-title { font-weight: 900; color: #0369a1; margin-bottom: 2px; }
+    .trick-title { font-weight: 800; color: var(--trick-title); margin-bottom: 2px; }
 
     /* Shop Items */
     .shop-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px;
-      border: 2px solid var(--ink);
-      border-radius: 8px;
-      margin-bottom: 6px;
-      background: #f8fafc;
+      padding: 10px;
+      border: 1.5px solid var(--border-col);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: var(--card-sub);
       gap: 8px;
     }
-    .shop-info strong { font-size: 0.82rem; display: block; }
-    .shop-info span { font-size: 0.7rem; color: #475569; }
-    .buy-btn { padding: 6px 10px; font-size: 0.72rem; background: #fef08a; white-space: nowrap; }
+    .shop-info strong { font-size: 0.82rem; display: block; margin-bottom: 2px; }
+    .shop-info span { font-size: 0.7rem; color: var(--muted); }
+    .buy-btn {
+      padding: 7px 11px;
+      font-size: 0.72rem;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: transparent;
+      color: #fff;
+      white-space: nowrap;
+    }
 
     /* Matrix 10x10 */
     .matrix-grid {
       display: grid;
       grid-template-columns: repeat(11, 1fr);
-      gap: 2px;
+      gap: 2.5px;
       user-select: none;
-      margin-top: 6px;
+      margin-top: 8px;
     }
     .cell {
       aspect-ratio: 1 / 1;
@@ -294,32 +416,33 @@
       align-items: center;
       justify-content: center;
       font-size: 0.52rem;
-      font-weight: 800;
-      border-radius: 3px;
-      border: 1px solid var(--ink);
-      background: #e2e8f0;
+      font-weight: 700;
+      border-radius: 4px;
+      background: var(--cell-empty);
+      color: var(--ink);
     }
-    .cell.head { background: #1e293b; color: #fff; font-size: 0.48rem; }
-    .cell.green { background: var(--teal); color: #fff; }
-    .cell.yellow { background: var(--yellow); color: var(--ink); }
-    .cell.red { background: var(--red); color: #fff; }
-    .cell.core { outline: 1px solid #1a202c; }
+    .cell.head { background: var(--cell-head); color: #94a3b8; font-size: 0.48rem; }
+    .cell.green { background: var(--teal); color: #fff; font-weight: 800; }
+    .cell.yellow { background: var(--yellow); color: #fff; font-weight: 800; }
+    .cell.red { background: var(--red); color: #fff; font-weight: 800; }
+    .cell.core { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45); }
+    [data-theme="light"] .cell.core { box-shadow: inset 0 0 0 1.5px rgba(15, 23, 42, 0.35); }
 
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      margin-top: 8px;
+      gap: 6px;
+      margin-top: 10px;
     }
     .stat-pill {
-      background: #f8fafc;
-      border: 1.5px solid var(--ink);
-      border-radius: 6px;
-      padding: 4px 2px;
+      background: var(--card-sub);
+      border: 1px solid var(--border-col);
+      border-radius: 10px;
+      padding: 6px 4px;
       text-align: center;
     }
-    .stat-num { font-size: 0.85rem; font-weight: 900; }
-    .stat-lbl { font-size: 0.55rem; font-weight: 700; color: #475569; }
+    .stat-num { font-size: 0.88rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.58rem; font-weight: 600; color: var(--muted); }
 
     .hidden { display: none !important; }
     .shake { animation: shakeAnim 0.25s; }
@@ -338,6 +461,7 @@
         <div class="badges-right">
           <span class="gold-pill" id="goldPill">🪙 0</span>
           <span class="level-pill" id="levelPill">Lv. 1</span>
+          <button type="button" class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Ganti Tema Gelap/Terang">☀️</button>
         </div>
       </div>
       <div class="xp-bar-wrap">
@@ -345,7 +469,7 @@
       </div>
       <div class="nav-tabs">
         <button id="tabBattle" class="tab-active" onclick="switchTab('battle')">⚔️ Arena</button>
-        <button id="tabShop" onclick="switchTab('shop')">🛒 Shop Upgrade</button>
+        <button id="tabShop" onclick="switchTab('shop')">🛒 Shop</button>
         <button id="tabMap" onclick="switchTab('map')">📊 Peta 10×10</button>
       </div>
     </header>
@@ -354,14 +478,14 @@
     <div id="viewBattle">
       <div class="card">
         <div class="world-label">
-          <span>🏝️ World 1: Pulau Perkalian</span>
-          <span id="stageTitleLabel" style="color:#0369a1;">Stage 1</span>
+          <span>🌐 World 1: Cyber Multiplication</span>
+          <span id="stageTitleLabel" style="color:var(--primary);">Stage 1</span>
         </div>
         <div class="stage-grid" id="stageGridW1"></div>
 
-        <div class="world-label" style="margin-top:8px;">
-          <span>🏰 World 2: Kastil Kelas 5 SD</span>
-          <span style="color:#7c3aed;">Pembagian • KPK/FPB • Pecahan</span>
+        <div class="world-label" style="margin-top:10px;">
+          <span>🚀 World 2: Kelas 5 SD Mastery</span>
+          <span style="color:var(--purple);">Bagi • KPK/FPB • Pecahan</span>
         </div>
         <div class="stage-grid w2" id="stageGridW2"></div>
       </div>
@@ -369,7 +493,7 @@
       <div class="card" id="arenaCard">
         <div class="arena-top">
           <span class="hearts" id="heartsDisplay">❤️❤️❤️</span>
-          <span id="bossHpLabel" style="color:#dc2626;">HP Boss: 300/300</span>
+          <span id="bossHpLabel" style="color:#f43f5e;">HP Boss: 300/300</span>
           <span class="combo-tag" id="comboTag">🔥 0x</span>
         </div>
 
@@ -392,7 +516,7 @@
             <span id="ultCharge">0/3</span>
           </button>
           <button type="button" class="skill-btn" id="btnFreeze" onclick="useFreezeSkill()" disabled>
-            <span>❄️ Freeze (5 dtk)</span>
+            <span>❄️ Freeze (+5 dtk)</span>
             <span id="iceCharge">0/3</span>
           </button>
         </div>
@@ -407,7 +531,7 @@
             autocomplete="off"
             autofocus
           />
-          <button type="submit" class="secondary" style="font-size: 0.85rem; padding: 0 12px;">SERANG!</button>
+          <button type="submit" class="secondary" style="font-size: 0.85rem; padding: 0 14px;">SERANG!</button>
         </form>
 
         <div class="auto-toggle">
@@ -423,7 +547,7 @@
         </div>
 
         <div class="trick-box">
-          <div class="trick-title">⚡ Jurus Cepat:</div>
+          <div class="trick-title">⚡ Strategi Kilat:</div>
           <div id="trickText">Jurus ×5: Ambil setengah dari 2 × 10 = 10.</div>
         </div>
       </div>
@@ -432,8 +556,8 @@
     <!-- VIEW 2: ITEM SHOP & UPGRADE -->
     <div id="viewShop" class="hidden">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong>🛒 Toko Senjata & Upgrade</strong>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong>🛒 Armory & Upgrade</strong>
           <span class="gold-pill" id="shopGoldLabel">🪙 0 Gold</span>
         </div>
         <div id="shopList"></div>
@@ -445,7 +569,7 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
           <strong>📊 Peta Penguasaan 10×10</strong>
-          <span id="rankLabel" style="font-weight:800; color:#7c3aed;">Rank: Warrior</span>
+          <span id="rankLabel" style="font-weight:800; color:var(--purple);">Rank: Warrior</span>
         </div>
         <div class="matrix-grid" id="matrixGrid"></div>
         <div class="stats-row">
@@ -463,8 +587,8 @@
           </div>
         </div>
         <div style="margin-top:10px; display:flex; gap:6px;">
-          <button style="flex:1; padding:7px;" onclick="exportData()">💾 Backup JSON</button>
-          <button style="flex:1; padding:7px;" onclick="resetProgress()">🔄 Reset Semua</button>
+          <button style="flex:1; padding:8px;" onclick="exportData()">💾 Backup JSON</button>
+          <button style="flex:1; padding:8px;" onclick="resetProgress()">🔄 Reset Semua</button>
         </div>
       </div>
     </div>
@@ -472,16 +596,32 @@
 
   <script>
     const STORAGE_KEY = 'math_arena_rpg_v2';
+    const THEME_KEY = 'math_arena_theme';
+
+    // Pengaturan Tema Gelap / Terang
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
 
     const STAGES = [
       // World 1: Perkalian
       { id: 1, world: 1, short: 'S1: ×1,2,10', name: 'Jurus ×1, ×10, ×2', boss: 'Slime Kembar', emoji: '👾', hp: 300, type: 'mul', filter: (a, b) => [1, 2, 10].includes(a) || [1, 2, 10].includes(b) },
       { id: 2, world: 1, short: 'S2: ×5 & ×9', name: 'Jurus ×5 & ×9', boss: 'Goblin Jari', emoji: '👺', hp: 350, type: 'mul', filter: (a, b) => [5, 9].includes(a) || [5, 9].includes(b) },
-      { id: 3, world: 1, short: 'S3: Pulau ×3', name: 'Pulau ×3', boss: 'Serigala Tiga', emoji: '🐺', hp: 400, type: 'mul', filter: (a, b) => a === 3 || b === 3 },
-      { id: 4, world: 1, short: 'S4: Pulau ×4', name: 'Pulau ×4', boss: 'Golem Dobel', emoji: '🗿', hp: 450, type: 'mul', filter: (a, b) => a === 4 || b === 4 },
-      { id: 5, world: 1, short: 'S5: Pulau ×6', name: 'Pulau ×6', boss: 'Ksatria Enam', emoji: '🛡️', hp: 500, type: 'mul', filter: (a, b) => a === 6 || b === 6 },
-      { id: 6, world: 1, short: 'S6: Pulau ×7', name: 'Pulau ×7', boss: 'Naga Tujuh', emoji: '🐉', hp: 550, type: 'mul', filter: (a, b) => a === 7 || b === 7 },
-      { id: 7, world: 1, short: 'S7: Pulau ×8', name: 'Pulau ×8', boss: 'Mecha Delapan', emoji: '🤖', hp: 600, type: 'mul', filter: (a, b) => a === 8 || b === 8 },
+      { id: 3, world: 1, short: 'S3: Arena ×3', name: 'Arena ×3', boss: 'Serigala Tiga', emoji: '🐺', hp: 400, type: 'mul', filter: (a, b) => a === 3 || b === 3 },
+      { id: 4, world: 1, short: 'S4: Arena ×4', name: 'Arena ×4', boss: 'Golem Dobel', emoji: '🗿', hp: 450, type: 'mul', filter: (a, b) => a === 4 || b === 4 },
+      { id: 5, world: 1, short: 'S5: Arena ×6', name: 'Arena ×6', boss: 'Ksatria Enam', emoji: '🛡️', hp: 500, type: 'mul', filter: (a, b) => a === 6 || b === 6 },
+      { id: 6, world: 1, short: 'S6: Arena ×7', name: 'Arena ×7', boss: 'Naga Tujuh', emoji: '🐉', hp: 550, type: 'mul', filter: (a, b) => a === 7 || b === 7 },
+      { id: 7, world: 1, short: 'S7: Arena ×8', name: 'Arena ×8', boss: 'Mecha Delapan', emoji: '🤖', hp: 600, type: 'mul', filter: (a, b) => a === 8 || b === 8 },
       { id: 8, world: 1, short: 'S8: 15 Inti', name: 'Raja 15 Fakta Inti', boss: 'Demon Lord 7×8', emoji: '👹', hp: 800, type: 'mul', filter: (a, b) => isCore(a, b) },
       // World 2: Kelas 5 SD
       { id: 9, world: 2, short: 'S9: Pembagian', name: 'Arena Pembagian Kilat', boss: 'Chimera Bagi', emoji: '🦁', hp: 650, type: 'div' },
@@ -504,8 +644,7 @@
     let combo = 0;
     let isSubmitting = false;
 
-    // Skill & Freeze states
-    let skillCharge = 0; // butuh 3 untuk aktif
+    let skillCharge = 0;
     let freezeBonusSec = 0;
 
     let battle = {
@@ -531,9 +670,9 @@
         currentStage: 1,
         stars: {},
         upgrades: {
-          swordLv: 0,   // +25 dmg per lv
-          clockLv: 0,   // +0.5s crit window per lv
-          shieldLv: 0,  // +1 shield awal stage (max 2)
+          swordLv: 0,
+          clockLv: 0,
+          shieldLv: 0,
           skin: 'default'
         }
       };
@@ -557,10 +696,10 @@
     }
 
     function getBaseStageTime(stageId) {
-      if (stageId === 11) return 6.0;             // Pecahan Sederhana
-      if (stageId === 10) return 5.0;             // KPK & FPB
-      if (stageId === 8 || stageId === 9) return 4.0; // 15 Fakta Inti & Pembagian
-      return 3.0;                                 // Perkalian Dasar (Stage 1-7)
+      if (stageId === 11) return 6.0;
+      if (stageId === 10) return 5.0;
+      if (stageId === 8 || stageId === 9) return 4.0;
+      return 3.0;
     }
 
     function getCritLimit() {
@@ -587,4 +726,590 @@
           gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2);
         } else if (type === 'ult') {
           osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25);
+          gain.gain.setValueAtTime(0.25, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+        } else if (type === 'win') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(440, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.2);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+        } else if (type === 'slow') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, ctx.currentTime);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(150, ctx.currentTime);
+          osc.frequency.linearRampToValueAtTime(100, ctx.currentTime + 0.25);
+          gain.gain.setValueAtTime(0.2, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+        }
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch {}
+    }
+
+    function isCore(a, b) {
+      const min = Math.min(a, b);
+      const max = Math.max(a, b);
+      return CORE_PAIRS.has(`${min}x${max}`);
+    }
+
+    function gcd(x, y) {
+      while (y) { const t = y; y = x % y; x = t; }
+      return x;
+    }
+
+    function lcm(x, y) {
+      return (x * y) / gcd(x, y);
+    }
+
+    function getMulTrick(a, b) {
+      if (a === 1 || b === 1) return 'Jurus ×1: Angkanya tetap! Tidak berubah sama sekali.';
+      if (a === 10 || b === 10) return 'Jurus ×10: Tinggal tempel angka 0 di belakangnya.';
+      if (a === 2 || b === 2) {
+        const other = a === 2 ? b : a;
+        return `Jurus ×2 (Kembar): Cukup jumlahkan ${other} + ${other} = ${other * 2}.`;
+      }
+      if (a === 5 || b === 5) {
+        const other = a === 5 ? b : a;
+        return `Jurus ×5: Ambil setengah dari ${other} × 10 (${other * 10} ÷ 2 = ${other * 5}).`;
+      }
+      if (a === 9 || b === 9) {
+        const other = a === 9 ? b : a;
+        return `Jurus ×9: (${other} × 10) dikurangi ${other} → ${other * 10} - ${other} = ${other * 9}.`;
+      }
+      if ((a === 7 && b === 8) || (a === 8 && b === 7)) {
+        return 'Jurus 5-6-7-8: 56 = 7 × 8. Hafalkan urutan angkanya!';
+      }
+      if (a === 4 || b === 4) {
+        const other = a === 4 ? b : a;
+        return `Jurus ×4: Dobel dua kali (${other} → ${other * 2} → ${other * 4}).`;
+      }
+      if (a === 8 || b === 8) {
+        const other = a === 8 ? b : a;
+        return `Jurus ×8: Dobel tiga kali (${other} → ${other*2} → ${other*4} → ${other*8}).`;
+      }
+      if (a === 6 || b === 6) {
+        const other = a === 6 ? b : a;
+        return `Jurus ×6: Hitung (${other} × 5 = ${other*5}) lalu ditambah ${other}!`;
+      }
+      return `Sifat Bolak-Balik: ${a} × ${b} sama dengan ${b} × ${a}.`;
+    }
+
+    function switchTab(tab) {
+      document.getElementById('viewBattle').classList.toggle('hidden', tab !== 'battle');
+      document.getElementById('viewShop').classList.toggle('hidden', tab !== 'shop');
+      document.getElementById('viewMap').classList.toggle('hidden', tab !== 'map');
+
+      document.getElementById('tabBattle').classList.toggle('tab-active', tab === 'battle');
+      document.getElementById('tabShop').classList.toggle('tab-active', tab === 'shop');
+      document.getElementById('tabMap').classList.toggle('tab-active', tab === 'map');
+
+      if (tab === 'shop') renderShop();
+      if (tab === 'map') renderMatrix();
+    }
+
+    function startStage(stageId) {
+      if (stageId > state.unlockedStage) return;
+      state.currentStage = stageId;
+      saveState();
+
+      const st = STAGES.find(s => s.id === stageId);
+      battle = {
+        stageId: st.id,
+        maxHp: st.hp,
+        hp: st.hp,
+        hearts: 3,
+        shield: state.upgrades.shieldLv
+      };
+      combo = 0;
+      skillCharge = 0;
+      document.getElementById('stageTitleLabel').textContent = `Stage ${st.id}: ${st.name}`;
+      document.getElementById('monsterEmoji').textContent = st.emoji;
+      document.getElementById('monsterName').textContent = `Stage ${st.id} Boss • ${st.boss}`;
+
+      const inp = document.getElementById('answerInput');
+      if (st.type === 'frac') {
+        inp.setAttribute('inputmode', 'text');
+        inp.placeholder = 'Contoh: 2/3';
+      } else {
+        inp.setAttribute('inputmode', 'numeric');
+        inp.placeholder = 'Ketik angka...';
+      }
+
+      updateBattleUI();
+      renderStages();
+      pickNextQuestion();
+    }
+
+    function updateBattleUI() {
+      const shieldStr = battle.shield > 0 ? '🛡️'.repeat(battle.shield) : '';
+      document.getElementById('heartsDisplay').textContent = '❤️'.repeat(battle.hearts) + '🖤'.repeat(3 - battle.hearts) + ' ' + shieldStr;
+      document.getElementById('bossHpLabel').textContent = `HP Boss: ${Math.max(0, battle.hp)}/${battle.maxHp}`;
+      const pct = Math.max(0, (battle.hp / battle.maxHp) * 100);
+      document.getElementById('bossHpFill').style.width = `${pct}%`;
+      document.getElementById('comboTag').textContent = `🔥 ${combo}x`;
+      document.getElementById('critWindowLabel').textContent = `Crit ≤ ${getCritLimit().toFixed(1)}s`;
+
+      const ready = skillCharge >= 3;
+      const btnUlt = document.getElementById('btnUlt');
+      const btnFreeze = document.getElementById('btnFreeze');
+      btnUlt.disabled = !ready;
+      btnFreeze.disabled = !ready;
+      btnUlt.classList.toggle('ready-ult', ready);
+      btnFreeze.classList.toggle('ready-ice', ready);
+      document.getElementById('ultCharge').textContent = ready ? 'SIAP!' : `${skillCharge}/3`;
+      document.getElementById('iceCharge').textContent = ready ? 'SIAP!' : `${skillCharge}/3`;
+    }
+
+    function useUltSkill() {
+      if (skillCharge < 3 || isSubmitting) return;
+      skillCharge = 0;
+      playTone('ult');
+      const dmg = 250 + (state.upgrades.swordLv * 30);
+      battle.hp -= dmg;
+      const banner = document.getElementById('feedbackBanner');
+      banner.style.borderColor = '#f43f5e';
+      banner.style.color = '#fb7185';
+      banner.textContent = `⚡ ULTIMATE SLASH! Boss terkena ${dmg} True Damage!`;
+      updateBattleUI();
+      checkStageEnd();
+    }
+
+    function useFreezeSkill() {
+      if (skillCharge < 3 || isSubmitting) return;
+      skillCharge = 0;
+      freezeBonusSec = 5.0;
+      playTone('crit');
+      document.getElementById('monsterBox').classList.add('frozen');
+      const banner = document.getElementById('feedbackBanner');
+      banner.style.borderColor = '#38bdf8';
+      banner.style.color = '#38bdf8';
+      banner.textContent = `❄️ FREEZE TIME! Waktu melambat +5 detik untuk soal ini!`;
+      updateBattleUI();
+      document.getElementById('answerInput').focus();
+    }
+
+    function pickNextQuestion() {
+      const st = STAGES.find(s => s.id === battle.stageId);
+      freezeBonusSec = 0;
+      document.getElementById('monsterBox').classList.remove('frozen');
+
+      if (st.type === 'mul') {
+        const candidates = Object.values(state.facts).filter(f => st.filter(f.a, f.b));
+        let pool = [];
+        candidates.forEach(f => {
+          let w = f.status === 'red' ? 5 : f.status === 'yellow' ? 3 : f.status === 'untested' ? 2 : 1;
+          for (let i = 0; i < w; i++) pool.push(f);
+        });
+        let next = pool[Math.floor(Math.random() * pool.length)];
+        if (`${next.a}x${next.b}` === currentQ.key && pool.length > 1) {
+          next = pool[(pool.indexOf(next) + 1) % pool.length];
+        }
+        currentQ = {
+          text: `${next.a} × ${next.b} = ?`,
+          answer: String(next.a * next.b),
+          trick: getMulTrick(next.a, next.b),
+          key: `${next.a}x${next.b}`,
+          type: 'mul'
+        };
+      } else if (st.type === 'div') {
+        const a = Math.floor(Math.random() * 8) + 2;
+        const b = Math.floor(Math.random() * 8) + 2;
+        const prod = a * b;
+        currentQ = {
+          text: `${prod} ÷ ${a} = ?`,
+          answer: String(b),
+          trick: `Balikkan jadi perkalian: ${a} × berapa = ${prod}? Jawabannya ${b}.`,
+          key: `div_${prod}_${a}`,
+          type: 'div'
+        };
+      } else if (st.type === 'kpkfpb') {
+        const pairs = [
+          [4, 6], [6, 8], [6, 9], [8, 12], [9, 12], [10, 15], [12, 16], [12, 18], [14, 21], [15, 20]
+        ];
+        const [x, y] = pairs[Math.floor(Math.random() * pairs.length)];
+        const isKpk = Math.random() > 0.45;
+        if (isKpk) {
+          const ans = lcm(x, y);
+          currentQ = {
+            text: `KPK(${x}, ${y}) = ?`,
+            answer: String(ans),
+            trick: `Cari kelipatan angka terbesar (${Math.max(x,y)}) yang habis dibagi ${Math.min(x,y)}.`,
+            key: `kpk_${x}_${y}`,
+            type: 'kpkfpb'
+          };
+        } else {
+          const ans = gcd(x, y);
+          currentQ = {
+            text: `FPB(${x}, ${y}) = ?`,
+            answer: String(ans),
+            trick: `Cari pembagi terbesar yang bisa membagi habis ${x} dan ${y}.`,
+            key: `fpb_${x}_${y}`,
+            type: 'kpkfpb'
+          };
+        }
+      } else if (st.type === 'frac') {
+        const bases = [[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[3,5],[4,5],[5,6]];
+        const [num, den] = bases[Math.floor(Math.random() * bases.length)];
+        const mult = Math.floor(Math.random() * 4) + 2;
+        currentQ = {
+          text: `Sederhanakan: ${num * mult}/${den * mult}`,
+          answer: `${num}/${den}`,
+          trick: `Bagi pembilang & penyebut dengan FPB-nya (${mult}): ${num*mult}÷${mult} / ${den*mult}÷${mult}.`,
+          key: `frac_${num*mult}_${den*mult}`,
+          type: 'frac'
+        };
+      }
+
+      document.getElementById('questionText').textContent = currentQ.text;
+      document.getElementById('trickText').textContent = currentQ.trick;
+
+      qStartTime = performance.now();
+      startQuestionTimer();
+      const input = document.getElementById('answerInput');
+      input.value = '';
+      isSubmitting = false;
+      input.focus();
+    }
+
+    function startQuestionTimer() {
+      clearInterval(timerInterval);
+      const bar = document.getElementById('timerBar');
+      timerInterval = setInterval(() => {
+        const limit = getCritLimit() + freezeBonusSec;
+        const elapsed = (performance.now() - qStartTime) / 1000;
+        const pct = Math.max(0, 100 - (elapsed / limit) * 100);
+        bar.style.width = `${pct}%`;
+        bar.style.background = freezeBonusSec > 0 ? '#38bdf8' : (elapsed <= limit ? '#34d399' : '#fbbf24');
+      }, 50);
+    }
+
+    function evaluateAnswer(rawVal) {
+      const cleaned = String(rawVal).trim();
+      if (!cleaned || isSubmitting) return;
+      isSubmitting = true;
+
+      const limit = getCritLimit() + freezeBonusSec;
+      const elapsed = (performance.now() - qStartTime) / 1000;
+      const isCorrect = cleaned === currentQ.answer;
+      const record = currentQ.type === 'mul' ? state.facts[currentQ.key] : null;
+      const banner = document.getElementById('feedbackBanner');
+      const arena = document.getElementById('arenaCard');
+
+      if (isCorrect) {
+        skillCharge = Math.min(3, skillCharge + 1);
+        if (elapsed <= limit) {
+          if (record) record.status = 'green';
+          combo += 1;
+          const dmg = getBaseCritDmg() + combo * 10;
+          const goldEarned = 8 + Math.floor(combo / 2) * 2;
+          battle.hp -= dmg;
+          state.xp += 15 + combo * 2;
+          state.gold += goldEarned;
+          playTone('crit');
+          banner.style.borderColor = '#10b981';
+          banner.style.color = '#10b981';
+          banner.textContent = `⚡ CRITICAL! -${dmg} HP Boss • +${goldEarned} 🪙 (${elapsed.toFixed(1)}s)`;
+        } else {
+          if (record && record.status !== 'green') record.status = 'yellow';
+          combo = 0;
+          const dmg = Math.floor(getBaseCritDmg() * 0.45);
+          battle.hp -= dmg;
+          state.xp += 8;
+          state.gold += 3;
+          playTone('slow');
+          banner.style.borderColor = '#f59e0b';
+          banner.style.color = '#f59e0b';
+          banner.textContent = `🟡 HIT! -${dmg} HP Boss • +3 🪙 (${elapsed.toFixed(1)}s)`;
+        }
+      } else {
+        if (record) record.status = 'red';
+        combo = 0;
+        playTone('miss');
+        arena.classList.remove('shake');
+        void arena.offsetWidth;
+        arena.classList.add('shake');
+
+        if (battle.shield > 0) {
+          battle.shield -= 1;
+          banner.style.borderColor = '#38bdf8';
+          banner.style.color = '#38bdf8';
+          banner.textContent = `🛡️ SHIELD MENAHAN SERANGAN! Jawaban benar: ${currentQ.answer}`;
+        } else {
+          battle.hearts -= 1;
+          banner.style.borderColor = '#ef4444';
+          banner.style.color = '#ef4444';
+          banner.textContent = `💥 KENA SERANG! Jawaban benar: ${currentQ.answer} (bukan ${cleaned})`;
+        }
+      }
+
+      updateBattleUI();
+      saveState();
+      renderProfile();
+
+      if (checkStageEnd()) return;
+      pickNextQuestion();
+    }
+
+    function checkStageEnd() {
+      const banner = document.getElementById('feedbackBanner');
+      if (battle.hp <= 0) {
+        playTone('win');
+        const earnedStars = battle.hearts;
+        const prevStars = state.stars[battle.stageId] || 0;
+        state.stars[battle.stageId] = Math.max(prevStars, earnedStars);
+        const bonusGold = 30 * earnedStars;
+        state.xp += 50 * earnedStars;
+        state.gold += bonusGold;
+
+        if (battle.stageId === state.unlockedStage && state.unlockedStage < STAGES.length) {
+          state.unlockedStage += 1;
+        }
+        saveState();
+        renderStages();
+        renderProfile();
+
+        banner.style.borderColor = '#fbbf24';
+        banner.style.color = '#fbbf24';
+        banner.textContent = `🏆 STAGE ${battle.stageId} CLEARED! ${'⭐'.repeat(earnedStars)} (+${bonusGold} 🪙)`;
+
+        setTimeout(() => {
+          if (battle.stageId < STAGES.length) startStage(battle.stageId + 1);
+          else startStage(11);
+        }, 1200);
+        return true;
+      }
+
+      if (battle.hearts <= 0) {
+        banner.style.borderColor = '#ef4444';
+        banner.style.color = '#ef4444';
+        banner.textContent = `💀 Nyawa habis! Ulangi Stage ${battle.stageId}.`;
+        setTimeout(() => startStage(battle.stageId), 1200);
+        return true;
+      }
+      return false;
+    }
+
+    function submitAnswer(e) {
+      e.preventDefault();
+      evaluateAnswer(document.getElementById('answerInput').value);
+    }
+
+    const inputField = document.getElementById('answerInput');
+    inputField.addEventListener('input', () => {
+      if (currentQ.type === 'frac') {
+        inputField.value = inputField.value.replace(/[^0-9/]/g, '');
+      } else {
+        inputField.value = inputField.value.replace(/[^0-9]/g, '');
+      }
+
+      if (!document.getElementById('autoSubmitChk').checked) return;
+      const raw = inputField.value;
+      if (!raw) return;
+
+      if (raw.length >= currentQ.answer.length) {
+        setTimeout(() => evaluateAnswer(inputField.value), 120);
+      }
+    });
+
+    inputField.addEventListener('focus', () => {
+      setTimeout(() => {
+        document.getElementById('arenaCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 250);
+    });
+
+    function renderProfile() {
+      const level = Math.floor(state.xp / 200) + 1;
+      const xpInLevel = state.xp % 200;
+      document.getElementById('levelPill').textContent = `Lv. ${level}`;
+      document.getElementById('goldPill').textContent = `🪙 ${state.gold}`;
+      document.getElementById('xpBarFill').style.width = `${(xpInLevel / 200) * 100}%`;
+
+      const skinMap = {
+        default: level >= 15 ? '🐉 Dragon Lord' : level >= 8 ? '⚔️ Blade Master' : '🗡️ Novice Slayer',
+        cyber: '🤖 Cyber Samurai',
+        shadow: '🥷 Shadow Assassin',
+        mythic: '👑 Mythic Emperor'
+      };
+      document.getElementById('avatarTitle').textContent = skinMap[state.upgrades.skin] || skinMap.default;
+    }
+
+    function renderStages() {
+      const w1 = document.getElementById('stageGridW1');
+      const w2 = document.getElementById('stageGridW2');
+      w1.innerHTML = '';
+      w2.innerHTML = '';
+      let clearedCount = 0;
+
+      STAGES.forEach(st => {
+        const unlocked = st.id <= state.unlockedStage;
+        const stars = state.stars[st.id] || 0;
+        if (stars > 0) clearedCount++;
+
+        const div = document.createElement('div');
+        div.className = 'stage-btn';
+        if (!unlocked) div.classList.add('locked');
+        else if (st.id === battle.stageId) div.classList.add('active');
+        else if (stars > 0) div.classList.add('cleared');
+
+        div.innerHTML = unlocked
+          ? `${st.short}<span class="stage-stars">${stars > 0 ? '⭐'.repeat(stars) : '☆☆☆'}</span>`
+          : `🔒 S${st.id}<span class="stage-stars">Terkunci</span>`;
+
+        if (unlocked) div.onclick = () => startStage(st.id);
+        if (st.world === 1) w1.appendChild(div);
+        else w2.appendChild(div);
+      });
+
+      document.getElementById('stageClearedCount').textContent = `${clearedCount}/${STAGES.length}`;
+    }
+
+    function renderShop() {
+      document.getElementById('shopGoldLabel').textContent = `🪙 ${state.gold} Gold`;
+      const list = document.getElementById('shopList');
+      list.innerHTML = '';
+
+      const items = [
+        {
+          id: 'sword',
+          title: `🗡️ Pedang Critical (Lv. ${state.upgrades.swordLv}/5)`,
+          desc: `Damage Crit saat ini: ${getBaseCritDmg()} DMG (+25 DMG/level)`,
+          cost: 80 + state.upgrades.swordLv * 60,
+          maxed: state.upgrades.swordLv >= 5,
+          buy: () => { state.upgrades.swordLv += 1; }
+        },
+        {
+          id: 'clock',
+          title: `⏳ Jam Pasir Waktu (Lv. ${state.upgrades.clockLv}/4)`,
+          desc: `Batas Crit Stage ini: ${getCritLimit().toFixed(1)} detik (+0.5s/level)`,
+          cost: 100 + state.upgrades.clockLv * 75,
+          maxed: state.upgrades.clockLv >= 4,
+          buy: () => { state.upgrades.clockLv += 1; }
+        },
+        {
+          id: 'shield',
+          title: `🛡️ Perisai Awal Stage (Lv. ${state.upgrades.shieldLv}/2)`,
+          desc: `Mulai tiap Stage dengan ${state.upgrades.shieldLv} Shield penahan salah ketik`,
+          cost: 120 + state.upgrades.shieldLv * 120,
+          maxed: state.upgrades.shieldLv >= 2,
+          buy: () => { state.upgrades.shieldLv += 1; battle.shield = state.upgrades.shieldLv; updateBattleUI(); }
+        },
+        {
+          id: 'skin_cyber',
+          title: '🤖 Skin Gelar: Cyber Samurai',
+          desc: 'Ubah gelar karakter di header menjadi Cyber Samurai',
+          cost: 150,
+          maxed: state.upgrades.skin === 'cyber',
+          buy: () => { state.upgrades.skin = 'cyber'; }
+        },
+        {
+          id: 'skin_mythic',
+          title: '👑 Skin Gelar: Mythic Emperor',
+          desc: 'Gelar tertinggi di Math Arena RPG',
+          cost: 400,
+          maxed: state.upgrades.skin === 'mythic',
+          buy: () => { state.upgrades.skin = 'mythic'; }
+        }
+      ];
+
+      items.forEach(it => {
+        const row = document.createElement('div');
+        row.className = 'shop-item';
+        const canAfford = state.gold >= it.cost && !it.maxed;
+        row.innerHTML = `
+          <div class="shop-info">
+            <strong>${it.title}</strong>
+            <span>${it.desc}</span>
+          </div>
+          <button class="buy-btn" ${canAfford ? '' : 'disabled'}>
+            ${it.maxed ? 'MAX / AKTIF' : `🪙 ${it.cost}`}
+          </button>
+        `;
+        row.querySelector('button').onclick = () => {
+          if (state.gold >= it.cost && !it.maxed) {
+            state.gold -= it.cost;
+            it.buy();
+            playTone('win');
+            saveState();
+            renderProfile();
+            renderShop();
+            updateBattleUI();
+          }
+        };
+        list.appendChild(row);
+      });
+    }
+
+    function renderMatrix() {
+      const grid = document.getElementById('matrixGrid');
+      grid.innerHTML = '';
+
+      grid.appendChild(makeCell('×', 'head'));
+      for (let b = 1; b <= 10; b++) grid.appendChild(makeCell(b, 'head'));
+
+      let green = 0;
+      let coreGreen = 0;
+
+      for (let a = 1; a <= 10; a++) {
+        grid.appendChild(makeCell(a, 'head'));
+        for (let b = 1; b <= 10; b++) {
+          const f = state.facts[`${a}x${b}`];
+          if (f.status === 'green') {
+            green++;
+            if (isCore(a, b)) coreGreen++;
+          }
+          const cls = [f.status];
+          if (isCore(a, b)) cls.push('core');
+          grid.appendChild(makeCell(a * b, cls.join(' ')));
+        }
+      }
+
+      document.getElementById('greenCount').textContent = `${green}/100`;
+      document.getElementById('coreCount').textContent = `${coreGreen}/15`;
+      document.getElementById('rankLabel').textContent =
+        green === 100 ? 'Rank: Mythical Glory 👑' :
+        green >= 75 ? 'Rank: Mythic 🐉' :
+        green >= 50 ? 'Rank: Epic ⚔️' :
+        green >= 25 ? 'Rank: Master 🎯' : 'Rank: Warrior 🗡️';
+    }
+
+    function makeCell(text, className) {
+      const div = document.createElement('div');
+      div.className = `cell ${className}`;
+      div.textContent = text;
+      return div;
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `math-arena-v2-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function resetProgress() {
+      if (confirm('Yakin reset seluruh level, gold, upgrade, dan peta kembali ke awal?')) {
+        state = defaultState();
+        saveState();
+        renderProfile();
+        renderMatrix();
+        startStage(1);
+      }
+    }
+
+    renderProfile();
+    renderMatrix();
+    startStage(state.currentStage || 1);
+  </script>
+</body>
+</html>
+
