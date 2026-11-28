@@ -14,8 +14,8 @@
       --yellow: #f59e0b;
       --red: #ef4444;
       --purple: #8b5cf6;
-      --border: 3px solid #1a202c;
-      --shadow: 5px 5px 0px #1a202c;
+      --border: 2px solid #1a202c;
+      --shadow: 3px 3px 0px #1a202c;
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
@@ -25,71 +25,65 @@
       color: var(--ink);
       display: flex;
       justify-content: center;
-      padding: 20px;
+      padding: 10px;
     }
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 480px; /* Dioptimalkan khusus untuk layar portrait HP */
     }
 
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       background: var(--card);
       border: var(--border);
       box-shadow: var(--shadow);
-      border-radius: 14px;
-      padding: 14px 20px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-      gap: 10px;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
 
-    .brand { font-size: 1.4rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .brand { font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 6px; }
     .rank-badge {
       background: var(--purple);
       color: #fff;
-      padding: 5px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.75rem;
       font-weight: 800;
-      border: 2px solid var(--ink);
+      border: 1.5px solid var(--ink);
     }
 
-    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .nav-btns button { padding: 6px 8px; font-size: 0.75rem; }
+
     button {
       cursor: pointer;
       font-weight: 800;
       border: var(--border);
-      border-radius: 10px;
-      padding: 8px 14px;
+      border-radius: 8px;
       background: var(--card);
-      box-shadow: 3px 3px 0px var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
       transition: transform 0.08s;
-      font-size: 0.9rem;
     }
-    button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--ink); }
+    button:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px var(--ink); }
     button.primary { background: var(--accent); color: #fff; }
     button.secondary { background: var(--teal); color: #fff; }
     button.warn { background: var(--yellow); color: var(--ink); }
-
-    .grid-layout {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 20px;
-    }
-    @media (max-width: 768px) {
-      .grid-layout { grid-template-columns: 1fr; }
-    }
 
     .card {
       background: var(--card);
       border: var(--border);
       box-shadow: var(--shadow);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
 
     /* Arena Battle */
@@ -97,37 +91,38 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
       font-weight: 800;
     }
     .combo-tag {
       background: #fef08a;
-      border: 2px solid var(--ink);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      border: 1.5px solid var(--ink);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
     }
     .monster-box {
       background: #1e293b;
       color: #f8fafc;
       border: var(--border);
-      border-radius: 14px;
-      padding: 20px;
+      border-radius: 10px;
+      padding: 12px;
       text-align: center;
       position: relative;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
-    .monster-emoji { font-size: 3.2rem; display: block; margin-bottom: 6px; }
-    .monster-name { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; }
-    .question-text { font-size: 3rem; font-weight: 900; margin: 10px 0; letter-spacing: 2px; }
+    .monster-emoji { font-size: 2.2rem; display: block; margin-bottom: 2px; }
+    .monster-name { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; }
+    .question-text { font-size: 2.2rem; font-weight: 900; margin: 4px 0; letter-spacing: 1px; }
     .timer-bar-wrap {
       width: 100%;
-      height: 12px;
+      height: 8px;
       background: #334155;
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 10px;
-      border: 2px solid #0f172a;
+      margin-top: 6px;
+      border: 1.5px solid #0f172a;
     }
     .timer-bar {
       height: 100%;
@@ -136,190 +131,197 @@
       transition: width 0.05s linear, background 0.2s;
     }
 
-    .answer-form {
-      display: flex;
-      gap: 10px;
-    }
+    .answer-form { display: flex; gap: 8px; }
     .answer-input {
       flex: 1;
-      font-size: 1.8rem;
+      font-size: 1.4rem;
       font-weight: 900;
       text-align: center;
-      padding: 10px;
+      padding: 8px;
       border: var(--border);
-      border-radius: 12px;
+      border-radius: 8px;
       outline: none;
+      width: 100%;
     }
     .answer-input:focus { background: #fef9c3; }
 
     .feedback-banner {
-      margin-top: 12px;
-      padding: 10px;
-      border-radius: 10px;
+      margin-top: 8px;
+      padding: 6px;
+      border-radius: 8px;
+      font-size: 0.75rem;
       font-weight: 800;
       text-align: center;
-      min-height: 44px;
-      border: 2px dashed #cbd5e1;
+      min-height: 36px;
+      border: 1.5px dashed #cbd5e1;
     }
 
-    /* Trick / Jurus Box */
     .trick-box {
-      margin-top: 16px;
+      margin-top: 8px;
       background: #e0f2fe;
-      border: 2px solid var(--ink);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.92rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.8rem;
     }
-    .trick-title { font-weight: 900; color: #0369a1; margin-bottom: 4px; }
+    .trick-title { font-weight: 900; color: #0369a1; margin-bottom: 2px; }
 
     /* Matrix 10x10 */
     .matrix-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+    .matrix-container {
+      width: 100%;
+      overflow-x: auto; /* Antisipasi jika ada layar sangat kecil, tidak akan merusak layout */
     }
     .matrix-grid {
       display: grid;
       grid-template-columns: repeat(11, 1fr);
-      gap: 3px;
+      gap: 2px;
       user-select: none;
+      min-width: 280px; /* Mengunci ukuran agar presisi */
     }
     .cell {
       aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
+      font-size: 0.55rem; /* Ukuran teks diperkecil agar pas 11 kolom di HP */
       font-weight: 800;
-      border-radius: 5px;
-      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      border: 1px solid var(--ink);
       background: #e2e8f0;
     }
-    .cell.head { background: #1e293b; color: #fff; }
+    .cell.head { background: #1e293b; color: #fff; font-size: 0.5rem; }
     .cell.green { background: var(--teal); color: #fff; }
     .cell.yellow { background: var(--yellow); color: var(--ink); }
     .cell.red { background: var(--red); color: #fff; }
-    .cell.core { outline: 2px solid #1a202c; }
+    .cell.core { outline: 1px solid #1a202c; }
 
     .legend {
       display: flex;
-      gap: 10px;
+      gap: 6px;
       flex-wrap: wrap;
-      font-size: 0.78rem;
+      font-size: 0.65rem;
       font-weight: 700;
-      margin-top: 10px;
+      margin-top: 8px;
+      justify-content: center;
     }
-    .dot { width: 12px; height: 12px; display: inline-block; border-radius: 3px; border: 1.5px solid var(--ink); vertical-align: middle; margin-right: 4px; }
+    .dot { width: 8px; height: 8px; display: inline-block; border-radius: 2px; border: 1px solid var(--ink); vertical-align: middle; margin-right: 2px; }
 
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 14px;
+      gap: 6px;
+      margin-top: 10px;
     }
     .stat-pill {
       background: #f8fafc;
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      padding: 8px;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 6px 4px;
       text-align: center;
     }
-    .stat-num { font-size: 1.2rem; font-weight: 900; }
-    .stat-lbl { font-size: 0.72rem; font-weight: 700; color: #475569; }
+    .stat-num { font-size: 0.95rem; font-weight: 900; }
+    .stat-lbl { font-size: 0.6rem; font-weight: 700; color: #475569; }
 
     .shake { animation: shakeAnim 0.25s; }
     @keyframes shakeAnim {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="brand">
-        <span>⚔️ MATH ARENA 10×10</span>
+      <div class="header-top">
+        <div class="brand">
+          <span>⚔️ MATH ARENA 10×10</span>
+        </div>
         <span class="rank-badge" id="rankBadge">Rank: Warrior</span>
       </div>
       <div class="nav-btns">
-        <button class="primary" onclick="startSession('adaptive')">▶ Main Misi (10 Menit)</button>
-        <button class="warn" onclick="startSession('boss')">👹 Lawan 15 Fakta Inti</button>
-        <button onclick="exportData()">💾 Backup JSON</button>
+        <button class="primary" onclick="startSession('adaptive')">▶ Main Misi (10m)</button>
+        <button class="warn" onclick="startSession('boss')">👹 Boss 15 Fakta</button>
+        <button onclick="exportData()">💾 Backup</button>
         <button onclick="resetProgress()">🔄 Reset</button>
       </div>
     </header>
 
-    <div class="grid-layout">
-      <!-- KIRI: ARENA PERTARUNGAN -->
-      <div class="card" id="arenaCard">
-        <div class="arena-top">
-          <span id="sessionInfo">Mode: Siap Tempur</span>
-          <span class="combo-tag" id="comboTag">🔥 Combo: 0x</span>
-        </div>
+    <!-- KIRI/ATAS: ARENA PERTARUNGAN -->
+    <div class="card" id="arenaCard">
+      <div class="arena-top">
+        <span id="sessionInfo">Mode: Siap Tempur</span>
+        <span class="combo-tag" id="comboTag">🔥 Combo: 0x</span>
+      </div>
 
-        <div class="monster-box">
-          <span class="monster-emoji" id="monsterEmoji">👾</span>
-          <div class="monster-name" id="monsterName">Tekan "Main Misi" atau ketik jawaban di bawah</div>
-          <div class="question-text" id="questionText">7 × 8 = ?</div>
-          <div class="timer-bar-wrap">
-            <div class="timer-bar" id="timerBar"></div>
-          </div>
-        </div>
-
-        <form class="answer-form" onsubmit="submitAnswer(event)">
-          <input
-            type="number"
-            id="answerInput"
-            class="answer-input"
-            placeholder="Ketik angka + Enter"
-            autocomplete="off"
-            autofocus
-          />
-          <button type="submit" class="secondary" style="font-size: 1.1rem; padding: 0 20px;">SERANG!</button>
-        </form>
-
-        <div class="feedback-banner" id="feedbackBanner">
-          💡 Target: Jawab benar dalam ≤ 3 detik untuk CRITICAL HIT (Hijau)!
-        </div>
-
-        <div class="trick-box">
-          <div class="trick-title">⚡ Jurus Cepat (Strategi Sebelum Hafalan):</div>
-          <div id="trickText">7 × 8 = 56. Ingat urutan angka: 5-6-7-8 (56 = 7 × 8)!</div>
+      <div class="monster-box">
+        <span class="monster-emoji" id="monsterEmoji">👾</span>
+        <div class="monster-name" id="monsterName">Klik Main Misi atau isi di bawah</div>
+        <div class="question-text" id="questionText">7 × 8 = ?</div>
+        <div class="timer-bar-wrap">
+          <div class="timer-bar" id="timerBar"></div>
         </div>
       </div>
 
-      <!-- KANAN: PETA HEATMAP 10x10 -->
-      <div class="card">
-        <div class="matrix-header">
-          <strong>🗺️ Peta Penguasaan 10×10</strong>
-          <span style="font-size: 0.8rem; font-weight: 700;" id="sessionClock">Sisa Waktu: 10:00</span>
-        </div>
+      <form class="answer-form" onsubmit="submitAnswer(event)">
+        <input
+          type="number"
+          id="answerInput"
+          class="answer-input"
+          placeholder="Ketik angka + Enter"
+          autocomplete="off"
+          autofocus
+        />
+        <button type="submit" class="secondary" style="font-size: 0.9rem; padding: 0 12px;">SERANG!</button>
+      </form>
 
+      <div class="feedback-banner" id="feedbackBanner">
+        💡 Jawab benar dalam ≤ 3 detik untuk CRITICAL (Hijau)!
+      </div>
+
+      <div class="trick-box">
+        <div class="trick-title">⚡ Jurus Cepat:</div>
+        <div id="trickText">7 × 8 = 56. Ingat urutan angka: 5-6-7-8 (56 = 7 × 8)!</div>
+      </div>
+    </div>
+
+    <!-- KANAN/BAWAH: PETA HEATMAP 10x10 -->
+    <div class="card">
+      <div class="matrix-header">
+        <strong>🗺️ Peta Penguasaan 10×10</strong>
+        <span style="font-size: 0.75rem; font-weight: 700;" id="sessionClock">Waktu: 10:00</span>
+      </div>
+
+      <div class="matrix-container">
         <div class="matrix-grid" id="matrixGrid"></div>
+      </div>
 
-        <div class="legend">
-          <span><i class="dot" style="background: var(--teal);"></i>Lancar (≤3 dtk)</span>
-          <span><i class="dot" style="background: var(--yellow);"></i>Lambat (&gt;3 dtk)</span>
-          <span><i class="dot" style="background: var(--red);"></i>Salah</span>
-          <span><i class="dot" style="background: #e2e8f0;"></i>Belum dites</span>
+      <div class="legend">
+        <span><i class="dot" style="background: var(--teal);"></i>Lancar (≤3s)</span>
+        <span><i class="dot" style="background: var(--yellow);"></i>Lambat (&gt;3s)</span>
+        <span><i class="dot" style="background: var(--red);"></i>Salah</span>
+        <span><i class="dot" style="background: #e2e8f0;"></i>Belum</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-pill">
+          <div class="stat-num" id="greenCount">0/100</div>
+          <div class="stat-lbl">Kotak Hijau</div>
         </div>
-
-        <div class="stats-row">
-          <div class="stat-pill">
-            <div class="stat-num" id="greenCount">0/100</div>
-            <div class="stat-lbl">Kotak Hijau</div>
-          </div>
-          <div class="stat-pill">
-            <div class="stat-num" id="coreCount">0/15</div>
-            <div class="stat-lbl">15 Fakta Inti</div>
-          </div>
-          <div class="stat-pill">
-            <div class="stat-num" id="xpCount">0 XP</div>
-            <div class="stat-lbl">Total Skor</div>
-          </div>
+        <div class="stat-pill">
+          <div class="stat-num" id="coreCount">0/15</div>
+          <div class="stat-lbl">15 Fakta Inti</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-num" id="xpCount">0 XP</div>
+          <div class="stat-lbl">Total Skor</div>
         </div>
       </div>
     </div>
@@ -328,7 +330,6 @@
   <script>
     const STORAGE_KEY = 'math_arena_v1';
 
-    // 15 Fakta Inti Tersulit (di luar x1, x2, x5, x9, x10 & duplikat komutatif)
     const CORE_PAIRS = new Set([
       '3x3','3x4','3x6','3x7','3x8',
       '4x4','4x6','4x7','4x8',
@@ -349,7 +350,7 @@
     let currentQ = { a: 7, b: 8 };
     let qStartTime = performance.now();
     let timerInterval = null;
-    let sessionSeconds = 600; // 10 menit
+    let sessionSeconds = 600;
     let sessionInterval = null;
     let currentMode = 'adaptive';
     let combo = 0;
@@ -377,7 +378,6 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    // Audio synthesizer sederhana (Web Audio API) tanpa file eksternal
     function playTone(type) {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -458,7 +458,6 @@
       if (currentMode === 'boss') {
         pool = all.filter(f => isCore(f.a, f.b));
       } else {
-        // Prioritaskan: merah (3x bobot), kuning (2x bobot), belum dites (2x), hijau (1x)
         all.forEach(f => {
           let weight = 1;
           if (f.status === 'red') weight = 5;
@@ -526,7 +525,7 @@
           playTone('crit');
           banner.style.background = '#d1fae5';
           banner.style.borderColor = 'var(--teal)';
-          banner.textContent = `⚡ CRITICAL HIT! ${currentQ.a}×${currentQ.b}=${correct} dalam ${elapsed.toFixed(2)} dtk (+${bonus} XP)`;
+          banner.textContent = `⚡ CRITICAL! ${currentQ.a}×${currentQ.b}=${correct} dlm ${elapsed.toFixed(1)}s (+${bonus} XP)`;
         } else {
           if (record.status !== 'green') record.status = 'yellow';
           combo = 0;
@@ -534,7 +533,7 @@
           playTone('slow');
           banner.style.background = '#fef3c7';
           banner.style.borderColor = 'var(--yellow)';
-          banner.textContent = `🟡 BENAR TAPI LAMBAT (${elapsed.toFixed(2)} dtk). Target ≤ 3.00 dtk ya!`;
+          banner.textContent = `🟡 BENAR TAPI LAMBAT (${elapsed.toFixed(1)}s). Target ≤ 3.0s!`;
         }
         if (!record.bestTime || elapsed < record.bestTime) {
           record.bestTime = Number(elapsed.toFixed(2));
@@ -548,7 +547,7 @@
         arena.classList.add('shake');
         banner.style.background = '#fee2e2';
         banner.style.borderColor = 'var(--red)';
-        banner.textContent = `💥 MELESET! Jawaban ${currentQ.a} × ${currentQ.b} adalah ${correct} (bukan ${val}).`;
+        banner.textContent = `💥 MELESET! ${currentQ.a} × ${currentQ.b} = ${correct} (bukan ${val}).`;
       }
 
       document.getElementById('comboTag').textContent = getComboLabel(combo);
@@ -568,7 +567,6 @@
       const grid = document.getElementById('matrixGrid');
       grid.innerHTML = '';
 
-      // Header kolom
       grid.appendChild(makeCell('×', 'head'));
       for (let b = 1; b <= 10; b++) grid.appendChild(makeCell(b, 'head'));
 
@@ -586,7 +584,6 @@
           const cls = [f.status];
           if (isCore(a, b)) cls.push('core');
           const cell = makeCell(a * b, cls.join(' '));
-          cell.title = `${a} × ${b} = ${a * b} (${f.status})`;
           cell.onclick = () => {
             currentQ = { a, b };
             document.getElementById('questionText').textContent = `${a} × ${b} = ?`;
@@ -613,7 +610,7 @@
     }
 
     function getRank(green) {
-      if (green === 100) return 'Mythical Glory 👑';
+      if (green === 100) return 'Mythic Glory 👑';
       if (green >= 85) return 'Mythic 🐉';
       if (green >= 70) return 'Legend 🦁';
       if (green >= 55) return 'Epic ⚔️';
@@ -626,16 +623,16 @@
       currentMode = mode;
       sessionSeconds = 600;
       document.getElementById('sessionInfo').textContent =
-        mode === 'boss' ? 'Mode: Boss 15 Fakta Inti' : 'Mode: Misi Adaptif 10 Menit';
+        mode === 'boss' ? 'Boss 15 Fakta' : 'Misi Adaptif (10m)';
       clearInterval(sessionInterval);
       sessionInterval = setInterval(() => {
         sessionSeconds--;
         const m = String(Math.floor(sessionSeconds / 60)).padStart(2, '0');
         const s = String(sessionSeconds % 60).padStart(2, '0');
-        document.getElementById('sessionClock').textContent = `Sisa Waktu: ${m}:${s}`;
+        document.getElementById('sessionClock').textContent = `Waktu: ${m}:${s}`;
         if (sessionSeconds <= 0) {
           clearInterval(sessionInterval);
-          alert('⏰ Misi 10 menit selesai! Cek peningkatan kotak hijau di peta.');
+          alert('⏰ Selesai! Cek peningkatan kotak hijau Anda.');
         }
       }, 1000);
       pickNextQuestion();
@@ -651,7 +648,7 @@
     }
 
     function resetProgress() {
-      if (confirm('Yakin reset seluruh peta 10x10 kembali ke awal?')) {
+      if (confirm('Yakin reset seluruh peta kembali ke awal?')) {
         state = defaultState();
         saveState();
         renderMatrix();
