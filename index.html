@@ -408,9 +408,11 @@
     .cat-aviasi { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
     .cat-geografi { background: rgba(16, 185, 129, 0.2); color: #10b981; }
     .cat-sejarah { background: rgba(244, 63, 94, 0.2); color: #fb7185; }
+    .cat-musik { background: rgba(168, 85, 247, 0.22); color: #c084fc; }
     [data-theme="light"] .cat-aviasi { color: #0369a1; }
     [data-theme="light"] .cat-geografi { color: #047857; }
     [data-theme="light"] .cat-sejarah { color: #be123c; }
+    [data-theme="light"] .cat-musik { color: #7e22ce; }
 
     /* Supply Drop Modal */
     .modal-backdrop {
@@ -596,7 +598,7 @@
       </div>
     </div>
 
-    <!-- VIEW 2: HANGGAR & ARSIP INTEL (KOLEKSI TRIVIA AVIASI, GEOGRAFI, SEJARAH PD) -->
+    <!-- VIEW 2: HANGGAR & ARSIP INTEL -->
     <div id="viewIntel" class="hidden">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -604,7 +606,7 @@
           <button type="button" style="padding:5px 9px; font-size:0.7rem;" onclick="openTriviaModal(false)">🎲 Latihan Trivia</button>
         </div>
         <p style="font-size:0.72rem; color:var(--muted); margin:0 0 10px;">
-          Kalahkan Boss Stage untuk membuka Supply Drop & mengoleksi seluruh kartu Aviasi, Geografi, dan Sejarah Perang Dunia!
+          Kalahkan Boss Stage untuk membuka Supply Drop & mengoleksi seluruh kartu Aviasi, Geografi, Sejarah Perang Dunia, & Musik!
         </p>
         <div id="intelList"></div>
       </div>
@@ -687,7 +689,9 @@
 
     applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
 
+    // BANK DATA TRIVIA & KARTU KOLEKSI (AVIASI, GEOGRAFI, SEJARAH PD, & MUSIK)
     const INTEL_CARDS = [
+      // --- AVIASI ---
       {
         id: 'av_747',
         category: 'Aviasi',
@@ -697,26 +701,6 @@
         options: ['Airbus A320', 'Boeing 747', 'Concorde', 'Cessna 172'],
         answerIdx: 1,
         fact: 'Boeing 747 terbang perdana tahun 1969 dan menjadi pesawat berbadan lebar pertama di dunia dengan ciri khas dek atas di bagian depan.'
-      },
-      {
-        id: 'ww2_spitfire',
-        category: 'Sejarah PD II',
-        catClass: 'cat-sejarah',
-        title: '🛩️ Supermarine Spitfire (Battle of Britain)',
-        question: 'Pesawat tempur andalan Angkatan Udara Inggris (RAF) yang terkenal dalam Pertempuran Britania (1940) adalah...',
-        options: ['Supermarine Spitfire', 'F-16 Fighting Falcon', 'Boeing B-29', 'Antonov An-225'],
-        answerIdx: 0,
-        fact: 'Supermarine Spitfire dengan desain sayap elipsnya menjadi kunci pertahanan udara Inggris melawan serangan Luftwaffe Jerman pada Perang Dunia II.'
-      },
-      {
-        id: 'geo_gibraltar',
-        category: 'Geografi Strategis',
-        catClass: 'cat-geografi',
-        title: '🌊 Selat Gibraltar (Gerbang Mediterania)',
-        question: 'Selat sempit yang memisahkan benua Eropa (Spanyol) dan Afrika (Maroko) serta menghubungkan Samudra Atlantik dengan Laut Mediterania adalah...',
-        options: ['Selat Malaka', 'Selat Hormuz', 'Selat Gibraltar', 'Selat Bosporus'],
-        answerIdx: 2,
-        fact: 'Selat Gibraltar lebarnya hanya sekitar 14 km di titik tersempitnya dan menjadi jalur laut paling strategis sejak zaman kuno hingga Perang Dunia II.'
       },
       {
         id: 'av_concorde',
@@ -729,26 +713,6 @@
         fact: 'Concorde mampu terbang dari London ke New York hanya dalam waktu kurang dari 3,5 jam dengan hidung pesawat yang bisa diturunkan saat mendarat.'
       },
       {
-        id: 'ww2_midway',
-        category: 'Sejarah PD II',
-        catClass: 'cat-sejarah',
-        title: '⚓ Pertempuran Midway (1942)',
-        question: 'Pertempuran laut dan udara di Samudra Pasifik tahun 1942 yang menjadi titik balik kemenangan Sekutu melawan Jepang adalah...',
-        options: ['Pertempuran Midway', 'Pertempuran Verdun', 'Pertempuran Waterloo', 'Pertempuran Trafalgar'],
-        answerIdx: 0,
-        fact: 'Dalam Pertempuran Midway (Juni 1942), pesawat pengebom tukik AS berhasil menenggelamkan 4 kapal induk utama Jepang sekaligus.'
-      },
-      {
-        id: 'geo_suez',
-        category: 'Geografi Strategis',
-        catClass: 'cat-geografi',
-        title: '🚢 Terusan Suez (Mesir)',
-        question: 'Jalur perairan buatan di Mesir yang menghubungkan Laut Mediterania dengan Laut Merah sehingga kapal tidak perlu memutari benua Afrika adalah...',
-        options: ['Terusan Panama', 'Terusan Suez', 'Selat Sunda', 'Terusan Kiel'],
-        answerIdx: 1,
-        fact: 'Terusan Suez dibuka tahun 1869 dan menjadi urat nadi pelayaran dunia serta wilayah yang diperebutkan sengit selama dua Perang Dunia.'
-      },
-      {
         id: 'av_blackbox',
         category: 'Aviasi',
         catClass: 'cat-aviasi',
@@ -757,6 +721,38 @@
         options: ['Hitam pekat', 'Oranye terang', 'Biru tua', 'Abu-abu metalik'],
         answerIdx: 1,
         fact: 'Black Box dicat oranye terang (International Orange) agar mudah ditemukan oleh tim SAR di darat maupun di dasar laut.'
+      },
+      {
+        id: 'av_cgk',
+        category: 'Aviasi',
+        catClass: 'cat-aviasi',
+        title: '🛫 Kode Bandara Internasional IATA',
+        question: 'Kode 3 huruf IATA untuk Bandar Udara Internasional Soekarno-Hatta (Jakarta) adalah...',
+        options: ['JKT', 'CGK', 'HLP', 'SUB'],
+        answerIdx: 1,
+        fact: 'CGK diambil dari nama wilayah Cengkareng, sedangkan HLP adalah Bandara Halim Perdanakusuma dan SUB adalah Bandara Juanda Surabaya.'
+      },
+
+      // --- SEJARAH PERANG DUNIA ---
+      {
+        id: 'ww2_spitfire',
+        category: 'Sejarah PD II',
+        catClass: 'cat-sejarah',
+        title: '🛩️ Supermarine Spitfire (Battle of Britain)',
+        question: 'Pesawat tempur andalan Angkatan Udara Inggris (RAF) yang terkenal dalam Pertempuran Britania (1940) adalah...',
+        options: ['Supermarine Spitfire', 'F-16 Fighting Falcon', 'Boeing B-29', 'Antonov An-225'],
+        answerIdx: 0,
+        fact: 'Supermarine Spitfire dengan desain sayap elipsnya menjadi kunci pertahanan udara Inggris melawan serangan Luftwaffe Jerman pada Perang Dunia II.'
+      },
+      {
+        id: 'ww2_midway',
+        category: 'Sejarah PD II',
+        catClass: 'cat-sejarah',
+        title: '⚓ Pertempuran Midway (1942)',
+        question: 'Pertempuran laut dan udara di Samudra Pasifik tahun 1942 yang menjadi titik balik kemenangan Sekutu melawan Jepang adalah...',
+        options: ['Pertempuran Midway', 'Pertempuran Verdun', 'Pertempuran Waterloo', 'Pertempuran Trafalgar'],
+        answerIdx: 0,
+        fact: 'Dalam Pertempuran Midway (Juni 1942), pesawat pengebom tukik AS berhasil menenggelamkan 4 kapal induk utama Jepang sekaligus.'
       },
       {
         id: 'ww1_redbaron',
@@ -769,6 +765,38 @@
         fact: 'Manfred von Richthofen dari Jerman mencatat 80 kemenangan duel udara (dogfight) pada Perang Dunia I dengan pesawat triplane merahnya.'
       },
       {
+        id: 'ww2_normandy',
+        category: 'Sejarah PD II',
+        catClass: 'cat-sejarah',
+        title: '🪖 Operasi Overlord / D-Day (6 Juni 1944)',
+        question: 'Pendaratan amfibi terbesar dalam sejarah Perang Dunia II oleh pasukan Sekutu pada 6 Juni 1944 terjadi di pantai...',
+        options: ['Normandia, Prancis', 'Okinawa, Jepang', 'Sisilia, Italia', 'Dunkirk, Prancis'],
+        answerIdx: 0,
+        fact: 'Operasi D-Day di pantai Normandia melibatkan lebih dari 150.000 tentara dan ribuan kapal serta pesawat untuk membebaskan Eropa Barat.'
+      },
+
+      // --- GEOGRAFI ---
+      {
+        id: 'geo_gibraltar',
+        category: 'Geografi Strategis',
+        catClass: 'cat-geografi',
+        title: '🌊 Selat Gibraltar (Gerbang Mediterania)',
+        question: 'Selat sempit yang memisahkan benua Eropa (Spanyol) dan Afrika (Maroko) serta menghubungkan Samudra Atlantik dengan Laut Mediterania adalah...',
+        options: ['Selat Malaka', 'Selat Hormuz', 'Selat Gibraltar', 'Selat Bosporus'],
+        answerIdx: 2,
+        fact: 'Selat Gibraltar lebarnya hanya sekitar 14 km di titik tersempitnya dan menjadi jalur laut paling strategis sejak zaman kuno hingga Perang Dunia II.'
+      },
+      {
+        id: 'geo_suez',
+        category: 'Geografi Strategis',
+        catClass: 'cat-geografi',
+        title: '🚢 Terusan Suez (Mesir)',
+        question: 'Jalur perairan buatan di Mesir yang menghubungkan Laut Mediterania dengan Laut Merah sehingga kapal tidak perlu memutari benua Afrika adalah...',
+        options: ['Terusan Panama', 'Terusan Suez', 'Selat Sunda', 'Terusan Kiel'],
+        answerIdx: 1,
+        fact: 'Terusan Suez dibuka tahun 1869 dan menjadi urat nadi pelayaran dunia serta wilayah yang diperebutkan sengit selama dua Perang Dunia.'
+      },
+      {
         id: 'geo_bosphorus',
         category: 'Geografi Strategis',
         catClass: 'cat-geografi',
@@ -779,26 +807,6 @@
         fact: 'Istanbul (dahulu Konstantinopel) terletak di kedua sisi Selat Bosporus yang menghubungkan Laut Hitam dengan Laut Marmara.'
       },
       {
-        id: 'av_cgk',
-        category: 'Aviasi',
-        catClass: 'cat-aviasi',
-        title: '🛫 Kode Bandara Internasional IATA',
-        question: 'Kode 3 huruf IATA untuk Bandar Udara Internasional Soekarno-Hatta (Jakarta) adalah...',
-        options: ['JKT', 'CGK', 'HLP', 'SUB'],
-        answerIdx: 1,
-        fact: 'CGK diambil dari nama wilayah Cengkareng, sedangkan HLP adalah Bandara Halim Perdanakusuma dan SUB adalah Bandara Juanda Surabaya.'
-      },
-      {
-        id: 'ww2_normandy',
-        category: 'Sejarah PD II',
-        catClass: 'cat-sejarah',
-        title: '🪖 Operasi Overlord / D-Day (6 Juni 1944)',
-        question: 'Pendaratan amfibi terbesar dalam sejarah Perang Dunia II oleh pasukan Sekutu pada 6 Juni 1944 terjadi di pantai...',
-        options: ['Normandia, Prancis', 'Okinawa, Jepang', 'Sisilia, Italia', 'Dunkirk, Prancis'],
-        answerIdx: 0,
-        fact: 'Operasi D-Day di pantai Normandia melibatkan lebih dari 150.000 tentara dan ribuan kapal serta pesawat untuk membebaskan Eropa Barat.'
-      },
-      {
         id: 'geo_mariana',
         category: 'Geografi Dunia',
         catClass: 'cat-geografi',
@@ -807,6 +815,88 @@
         options: ['Samudra Hindia', 'Samudra Atlantik', 'Samudra Pasifik', 'Samudra Arktik'],
         answerIdx: 2,
         fact: 'Palung Mariana di Samudra Pasifik bagian barat lebih dalam daripada tinggi Gunung Everest jika dibalik ke bawah laut!'
+      },
+
+      // --- MUSIK (UMUM, ABBA, MICHAEL JACKSON, SHEILA ON 7, THE PANTURAS) ---
+      {
+        id: 'mus_abba',
+        category: 'Musik • ABBA',
+        catClass: 'cat-musik',
+        title: '🪩 ABBA — Legenda Pop Swedia',
+        question: 'Grup musik legendaris ABBA yang mempopulerkan lagu "Dancing Queen" dan "Mamma Mia" berasal dari negara...',
+        options: ['Inggris', 'Swedia', 'Amerika Serikat', 'Belanda'],
+        answerIdx: 1,
+        fact: 'Nama ABBA adalah singkatan dari inisial keempat personelnya asal Swedia: Agnetha, Björn, Benny, dan Anni-Frid. Mereka melejit setelah menang Eurovision 1974 lewat lagu "Waterloo".'
+      },
+      {
+        id: 'mus_mj',
+        category: 'Musik • Michael Jackson',
+        catClass: 'cat-musik',
+        title: '🕺 Michael Jackson — King of Pop',
+        question: 'Album Michael Jackson tahun 1982 yang menjadi album musik terlaris sepanjang masa di dunia (berisi lagu "Beat It" & "Billie Jean") adalah...',
+        options: ['Bad', 'Dangerous', 'Thriller', 'Off the Wall'],
+        answerIdx: 2,
+        fact: 'Michael Jackson memperkenalkan gerakan dansa ikonik "Moonwalk" saat membawakan lagu "Billie Jean" di televisi tahun 1983, dan album "Thriller" terjual lebih dari 70 juta kopi.'
+      },
+      {
+        id: 'mus_so7',
+        category: 'Musik • Sheila on 7',
+        catClass: 'cat-musik',
+        title: '🎸 Sheila on 7 — Ikon Pop-Rock Yogyakarta',
+        question: 'Band legendaris Indonesia pelantun lagu "Dan", "Sephia", dan "Melompat Lebih Tinggi" (Sheila on 7) berasal dari kota...',
+        options: ['Bandung', 'Yogyakarta', 'Surabaya', 'Malang'],
+        answerIdx: 1,
+        fact: 'Sheila on 7 dibentuk di Yogyakarta pada tahun 1996 oleh Duta, Eross, Adam, dan Sakti. Album perdana mereka (1999) terjual lebih dari 1,3 juta kopi!'
+      },
+      {
+        id: 'mus_panturas',
+        category: 'Musik • The Panturas',
+        catClass: 'cat-musik',
+        title: '🌊 The Panturas — Surf Rock Jatinangor',
+        question: 'Band asal Jatinangor pelantun "Tafsir Mistik" dan "Gurita Kota" (The Panturas) dikenal mengusung aliran musik...',
+        options: ['Surf Rock', 'Musik Klasik', 'Hip-Hop', 'Dangdut Koplo'],
+        answerIdx: 0,
+        fact: 'The Panturas memadukan musik Surf Rock (petikan gitar reverb cepat khas pantai tahun 1960-an) dengan tema pelaut, ombak pantai selatan, dan cerita rakyat Nusantara.'
+      },
+      {
+        id: 'mus_bpm',
+        category: 'Pengetahuan Musik',
+        catClass: 'cat-musik',
+        title: '⏱️ Tempo & BPM (Beats Per Minute)',
+        question: 'Dalam teori musik, satuan BPM (Beats Per Minute) digunakan untuk mengukur...',
+        options: ['Tinggi rendah nada', 'Kecepatan ketukan lagu (Tempo)', 'Volume suara speaker', 'Jumlah senar gitar'],
+        answerIdx: 1,
+        fact: 'Semakin tinggi angka BPM, semakin cepat lagu dimainkan. Lagu disko seperti "Dancing Queen" biasanya di sekitar 100 BPM, sedangkan lagu surf rock cepat bisa mencapai 160+ BPM!'
+      },
+      {
+        id: 'mus_solmisasi',
+        category: 'Pengetahuan Musik',
+        catClass: 'cat-musik',
+        title: '🎼 Tangga Nada Diatonis (Do-Re-Mi)',
+        question: 'Dalam urutan tangga nada diatonis standar (Do - Re - Mi - Fa - Sol - La - Si), nada ke-5 adalah...',
+        options: ['Mi', 'Fa', 'Sol', 'La'],
+        answerIdx: 2,
+        fact: 'Urutannya adalah: 1=Do, 2=Re, 3=Mi, 4=Fa, 5=Sol, 6=La, 7=Si, lalu kembali ke Do tinggi (1 oktaf di atasnya).'
+      },
+      {
+        id: 'mus_pentatonik',
+        category: 'Pengetahuan Musik',
+        catClass: 'cat-musik',
+        title: '🎹 Tangga Nada Pentatonik',
+        question: 'Sesuai asal katanya ("penta" berarti lima), tangga nada pentatonik terdiri dari berapa nada dalam satu oktaf?',
+        options: ['4 nada', '5 nada', '7 nada', '12 nada'],
+        answerIdx: 1,
+        fact: 'Tangga nada pentatonik hanya memakai 5 nada (misalnya Do-Re-Mi-Sol-La) dan sangat sering dipakai dalam solo gitar rock, blues, maupun gamelan tradisional Indonesia.'
+      },
+      {
+        id: 'mus_guitar_gear',
+        category: 'Pengetahuan Musik',
+        catClass: 'cat-musik',
+        title: '🎛️ Efek Gitar "Reverb" (Ciri Khas Surf Rock)',
+        question: 'Efek suara pada gitar listrik yang menghasilkan gema ruang luas seperti suara ombak di dalam gua (ciri khas musik Surf Rock) disebut...',
+        options: ['Reverb', 'Distortion', 'Auto-Tune', 'Metronome'],
+        answerIdx: 0,
+        fact: 'Spring Reverb pada amplifier gitar tabung menciptakan suara dentingan "basah" bergema yang menjadi identitas utama musik surf rock dari era 1960-an hingga The Panturas.'
       }
     ];
 
